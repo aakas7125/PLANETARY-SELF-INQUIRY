@@ -6,6 +6,11 @@
 
 **Provenance:** Research #229 / PR #230 · AP #231 / PR #232 · Lancet Countdown 2025 India data sheet (modelled potential labour hours; agriculture share). AP Pioneer article (17 Oct 2026) is separate context only.
 
+## Sources
+
+- Lancet Countdown 2025 India data sheet: https://lancetcountdown.org/wp-content/uploads/2025/10/India_Lancet-Countdown_2025_Data-Sheet-2.pdf
+- Official Acharya Prashant (AP) article: https://acharyaprashant.org/en/articles/climate-denialism-excuses-change-dishonesty-remains-acharya-prashant-on-the-pioneer-1_b38c61860 — edited published article, not a verified spoken quotation.
+
 ## Files
 
 | File | Role |
