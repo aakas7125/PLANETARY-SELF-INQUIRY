@@ -1,6 +1,6 @@
 # Planetary Self-Inquiry — start here (Owner's view)
 
-**As of:** 24 October 2026, after checking current Issues, PRs, queue, workstream status and decisions. This is a **dated snapshot**, not a live dashboard. The latest substantive queue and workstream updates are dated 18 October; check GitHub before acting on an old status.
+**As of:** 1 December 2026. This is a dated snapshot based on the latest GitHub issue and PR review. The detailed queue and workstream pages are older; check linked records before acting.
 
 **The goal:** Help someone examine an everyday choice, beginning with a smartphone, through voluntary self-inquiry and honestly bounded evidence. The decision remains theirs; PSI does not prescribe a purchase or diagnose motives.
 
@@ -12,21 +12,23 @@
 | **Household Ledger** | [EV wording #214](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/214), [goods suspension #215](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/215) and [slider accessibility #217](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/217) are merged. The undefined goods rating no longer creates quantified effects; that makes the subtotal more honest, not complete. | Confirm the deployed build before a post-fix retest. [Real reviewer feedback #209](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/209) has no verified post-fix comprehension result. |
 | **R3 lifecycle guide** | [Prototype #207](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/207) was accepted as an isolated comparison artifact. It is **not in the production app**. Its closed guide is roughly 10–21% longer, with no human comprehension evidence. | Keep the current guide while assessing the prototype; production use needs a separate selection. |
 | **R4 homepage entry** | [Source mapping](project-state/PSI_R4_ENTRY_PREPARATION_2026-10-18.md) found a Ledger-first hero and an existing phone link. It did **not** establish that visitors cannot find the phone inquiry. The review kit directs people to the phone page, so it cannot test an unprompted first action from the homepage. | If a willing visitor is available, observe their first homepage action before giving phone-route instructions. No redesign is selected. |
+| **Heat story** | [Text prototype #238](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/238) and [visual #239](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/239) are merged for a small offline pilot. The static card uses a modelled national estimate for India in 2024. | Show the static card without the video or an explanation; ask for an unprompted retelling. No human result or website integration is established. |
 | **Research and AP** | The bounded climate-source reviews and Ledger goods audit are accepted as qualified reports; they did not automatically add claims, metrics or AP language to the app. The [Fairphone LCA appraisal #225](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/225) is accepted as a qualified report. Its model-specific records remain candidates; conflicting Gen 6+ figures are on hold. No new app claim is adopted. R5 reflection/closure and a user-owned reflection PDF remain unselected/backlog. | Investigate a specific evidence gap when justified; apply specialist and Owner gates before adopting new meaning. |
 
-**Current execution:** The [workstream status](project-state/WORKSTREAM_STATUS.md) is dated 18 October. Research #223 is completed and its report merged; no source-registry or app adoption followed. Historical [PR #1](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/1) is not a current implementation assignment. Check fresh records rather than assuming this snapshot remains current.
+**Current execution:** Seven open issues: [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240) and [#241](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/241) are research handoffs, and five are feedback or backlog. None is executable. The only open PR is the historical draft [#1](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/1). The German reuse study in #241 is the strongest candidate for a bounded appraisal; the Fairphone 5 supplement in #240 remains separate. Neither handoff changes the model.
 
 ## What do you need to decide or do?
 
-- **Optional now:** Arrange one voluntary, unprompted homepage first look. Ask what the page seems to offer and invite a natural first action before naming the phone inquiry. Then, separately, use the existing phone review kit if the person wishes. Preserve its privacy limits; do not publish names, recordings or raw private inquiry answers.
+- **First priority, Owner:** If a first-time volunteer is available, run the offline heat pilot. See whether they independently notice the food-system link and can explain why the national estimate is not a measured household loss.
+- **Optional next:** Arrange one voluntary, unprompted homepage first look. Ask what the page seems to offer and invite a natural first action before naming the phone inquiry. Then, separately, use the existing phone review kit if the person wishes. Preserve its privacy limits; do not publish names, recordings or raw private inquiry answers.
 - **Before a post-fix Ledger retest:** Confirm which version is actually deployed. A merged PR is not a deployment receipt.
 - **No product decision is demanded now.** If evidence later supports production R3, a homepage entry change, R5 meaning or replacement Ledger measures, HQ should prepare a bounded recommendation and ask one specific Owner decision. Routine authorized corrections do not require repeated permission.
 
-**Still uncertain:** Human comprehension of the phone journey and fixed Ledger inputs; homepage first-action behavior; production value of the longer R3 prototype; public deployment identity. The previous 19 October Ledger-metrics revisit date is not evidence that replacement metrics were selected.
+**Still uncertain:** Heat story comprehension; human comprehension of the phone journey and fixed Ledger inputs; homepage first-action behavior; production value of the longer R3 prototype; public deployment identity. The previous 19 October Ledger-metrics revisit date is not evidence that replacement metrics were selected.
 
-## Learning note — “unknown” is not “zero”
+## Learning note — modelled potential is different from observed loss
 
-The former goods slider turned an undefined 0–10 judgment into emissions, land and narrative outputs. [Suspending it](project-state/LEDGER_GOODS_DISPOSITION_PROPOSAL_2026-10-17.md) removes a number that lacked a usable definition. Goods still have impacts; PSI currently leaves them **outside its quantified subtotal**. This is a model-coverage statement, not a finding of zero impact. When reading any result, ask: *Which inputs are counted, and which are still unknown?*
+The heat card describes potential labour hours estimated by a model for India in 2024. It does not show that a particular worker lost wages or that a household lost income. When comparing numbers, first check what was estimated, for whom, and for which year. A newer global estimate cannot replace an older India estimate just because both are expressed in hours.
 
 ## How the workflow works
 
@@ -50,7 +52,7 @@ GitHub is the shared record, **not a message automatically delivered to a dorman
 
 ## Keeping this page useful
 
-HQ should **check this page during Friday reviews in active weeks** and refresh it after a significant verified milestone, Owner decision, material blocker or new participant/evidence result. A Friday check with no material change requires **no commit**. This convention schedules a review of the orientation page; it does not change the Constitution, Owner Control or executor authority.
+HQ checks this page **daily** and **before sending any PSI response that follows a material change**. Refresh it for a verified milestone, Owner decision, material blocker, or new participant or evidence result. If nothing meaningful changed, keep the existing date and skip the commit. This convention does not change the Constitution, Owner Control or executor authority.
 
 Each meaningful update should state: **since last update** (with links), **why it matters** in plain language, **next** (no more than three priorities and owners), **you need to** (one concrete decision/action or “nothing”), **remaining uncertainties**, and **one learning explanation**. Date every snapshot and distinguish verified evidence from inference. Keep it readable in about three minutes; the [Task Queue](project-state/TASK_QUEUE.md) remains the detailed operational record.
 
