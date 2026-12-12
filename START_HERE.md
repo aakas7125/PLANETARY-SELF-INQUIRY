@@ -1,6 +1,6 @@
 # Planetary Self-Inquiry — start here (Owner's view)
 
-**As of:** 1 December 2026. This is a dated snapshot based on the latest GitHub issue and PR review. The detailed queue and workstream pages are older; check linked records before acting.
+**As of:** 12 December 2026. This is a dated snapshot based on the latest GitHub issue and PR review. The detailed queue and workstream pages are older; check linked records before acting.
 
 **The goal:** Help someone examine an everyday choice, beginning with a smartphone, through voluntary self-inquiry and honestly bounded evidence. The decision remains theirs; PSI does not prescribe a purchase or diagnose motives.
 
@@ -15,7 +15,7 @@
 | **Heat story** | [Text prototype #238](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/238) and [visual #239](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/239) are merged for a small offline pilot. The static card uses a modelled national estimate for India in 2024. | Show the static card without the video or an explanation; ask for an unprompted retelling. No human result or website integration is established. |
 | **Research and AP** | The bounded climate-source reviews and Ledger goods audit are accepted as qualified reports; they did not automatically add claims, metrics or AP language to the app. The [Fairphone LCA appraisal #225](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/225) is accepted as a qualified report. Its model-specific records remain candidates; conflicting Gen 6+ figures are on hold. No new app claim is adopted. R5 reflection/closure and a user-owned reflection PDF remain unselected/backlog. | Investigate a specific evidence gap when justified; apply specialist and Owner gates before adopting new meaning. |
 
-**Current execution:** Seven open issues: [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240) and [#241](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/241) are research handoffs, and five are feedback or backlog. None is executable. The only open PR is the historical draft [#1](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/1). The German reuse study in #241 is the strongest candidate for a bounded appraisal; the Fairphone 5 supplement in #240 remains separate. Neither handoff changes the model.
+**Current execution:** Seven open issues: [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240) and [#241](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/241) are research handoffs, and five are feedback or backlog. None is executable. The historical migration draft remains open as [#1](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/1). The German reuse study in #241 remains the first candidate for a focused review. The [12 December research update](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/241#issuecomment-7647387989) adds Google’s Pixel 11 repair scenarios as a secondary lead. They can help PSI assess when repair timing matters. The study assumes repair can prevent replacement production in its scenarios, so how often that happens in practice remains uncertain. The Fairphone 5 supplement in #240 remains separate. The handoffs are awaiting appraisal, and the accepted model still applies.
 
 ## What do you need to decide or do?
 
