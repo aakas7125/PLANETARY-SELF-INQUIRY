@@ -4,10 +4,10 @@ Last updated: 29 December 2026. Verify live Issues and PRs before action.
 
 | Workstream | Current disposition |
 | --- | --- |
-| Project HQ | [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) consolidates the orientation refresh from [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242) and records independent review routing. |
-| Research & Evidence | [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) routed two corrections on [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245). #240 and #241 hold research leads. #225 report merged within its qualified scope. |
+| Project HQ | [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) merged the orientation refresh and independent review protocol after [independent HQ review](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244#pullrequestreview-6546038843). [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242#issuecomment-8188196216) closed as superseded. |
+| Research & Evidence | [#246](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/246) tracks the Fairphone 5 baseline and supplement appraisal from [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240). [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) resolved and [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245) merged as a qualified Clemm appraisal, with scenario values outside PSI's accepted calculations. [#241](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/241) holds other research leads. #225 report merged within its qualified scope. |
 | AP Framework & Corpus | No active authorized task observed. |
-| Cursor and Local Codex | No active authorized implementation task observed. |
+| Cursor and Local Codex | [#247](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/247) tracks the Local Codex snapshot reconciliation. No active Cursor assignment observed. |
 | UX and human walkthroughs | Offline heat artifacts #238/#239 merged. Unprimed homepage observation and post-fix Ledger retest depend on human participation, with deployment verification for Ledger. |
 
 ## Historical migration snapshot — 2026-09-06
