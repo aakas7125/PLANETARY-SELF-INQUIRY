@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PSI Heat Story Visual V3 — Mobile</title>
+<style>
+  :root {
+    --bg: #f4efe6;
+    --card: #fffdf8;
+    --ink: #241f1a;
+    --muted: #5c5348;
+    --line: #ddd3c4;
+    --warm: #9a5b28;
+    --warm-soft: #f6eadc;
+    --green: #35583c;
+    --green-soft: #e7f0e8;
+    --science: #2f4d66;
+    --science-soft: #e7eef4;
+    --ap: #6d4e2e;
+    --ap-soft: #f4ece3;
+    --psi: #4e4160;
+    --psi-soft: #efeaf4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .page {
+    width: 390px;
+    padding: 16px 16px 14px;
+    background: linear-gradient(180deg, #f7f2ea 0%, #efe6d8 100%);
+  }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 24px;
+    line-height: 1.28;
+    font-weight: 600;
+  }
+  .lead {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .stack { display: grid; gap: 10px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 12px 13px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .head h2 {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-scene { background: var(--warm-soft); color: var(--warm); }
+  .badge-sci { background: var(--science-soft); color: var(--science); }
+  .badge-ap { background: var(--ap-soft); color: var(--ap); }
+  .badge-psi { background: var(--psi-soft); color: var(--psi); }
+  .scene-art {
+    height: 96px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(255,220,160,0.35) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(180deg, #9ec4e6 0%, #d7e6f0 38%, #c9d98a 38%, #b7c96f 72%, #9aa85a 100%);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .scene-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 16px, rgba(90,70,40,0.08) 16px 17px),
+      radial-gradient(ellipse at 70% 18%, rgba(255,255,255,0.55), transparent 45%);
+  }
+  .sun {
+    position: absolute; top: 12px; right: 18px; width: 22px; height: 22px;
+    border-radius: 50%; background: #f2c15a; box-shadow: 0 0 18px 8px rgba(242,193,90,0.45);
+  }
+  .crop-row {
+    position: absolute; left: 8%; right: 8%; height: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, #6f8f3f, #8aaa4a, #6f8f3f);
+    box-shadow: 0 7px 0 #5f7d35, 0 14px 0 #6f8f3f, 0 21px 0 #5f7d35;
+    opacity: 0.85;
+  }
+  .crop-row.a { bottom: 40px; }
+  .crop-row.b { bottom: 24px; opacity: 0.7; }
+  .worker {
+    position: absolute; bottom: 18px; width: 11px; height: 22px;
+    background: #2b241d; border-radius: 3px; opacity: 0.72; z-index: 2;
+  }
+  .worker::before {
+    content: ""; position: absolute; top: 5px; left: -5px; width: 12px; height: 3px;
+    background: #2b241d; border-radius: 2px; transform: rotate(-28deg); opacity: 0.8;
+  }
+  .worker::after {
+    content: ""; position: absolute; top: -7px; left: 1px; width: 8px; height: 8px;
+    border-radius: 50%; background: #2b241d;
+  }
+  .worker.w1 { left: 30%; }
+  .worker.w2 { left: 56%; height: 20px; opacity: 0.62; }
+  .worker.w2::before { transform: rotate(24deg); left: 4px; }
+  .tree {
+    position: absolute; bottom: 44px; width: 14px; height: 26px;
+    background: #4d6a3d; border-radius: 40% 40% 20% 20%; opacity: 0.7;
+  }
+  .tree.t1 { left: 10%; }
+  .tree.t2 { right: 14%; height: 22px; }
+  p { margin: 0; }
+  .body {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .note {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .paths { display: grid; gap: 8px; margin-top: 8px; }
+  .path {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  .path-a { background: var(--green-soft); border-color: #c7d9c9; }
+  .path-b { background: #f8eee4; border-color: #e7d2bd; }
+  .path h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .path-a h3 { color: var(--green); }
+  .path-b h3 { color: var(--warm); }
+  .path p { font-size: 15px; line-height: 1.4; }
+  .figure {
+    background: var(--science-soft);
+    border: 1px solid #c9d7e3;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .figure .src {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--science);
+    margin-bottom: 8px;
+  }
+  .figure .num {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--science);
+  }
+  .figure .unit {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .share {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #c9d7e3;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .share strong {
+    font-size: 26px;
+    line-height: 1.15;
+    color: var(--science);
+    margin-right: 6px;
+  }
+  .beside {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--science);
+  }
+  .layer-label { margin: 10px 0 6px; }
+  .layer-label:first-of-type { margin-top: 0; }
+  .ap-copy, .question {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .question {
+    font-family: "Noto Serif", Georgia, serif;
+    background: var(--psi-soft);
+    border: 1px solid #d8cee6;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .optional {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .sources {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .sources strong { color: var(--ink); }
+  .sources a { color: var(--science); }
+  .sources p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <p class="eyebrow">Offline candidate · not public copy</p>
+    <h1>Heat, outdoor work, and everyday lives</h1>
+    <p class="lead">A short conditional story. Read it as a question, not a verdict.</p>
+
+    <div class="stack">
+      <section class="panel">
+        <div class="head">
+          <h2>1 · Scene</h2>
+          <span class="badge badge-scene">Hypothetical</span>
+        </div>
+        <div class="scene-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="tree t1"></div>
+          <div class="tree t2"></div>
+          <div class="crop-row a"></div>
+          <div class="crop-row b"></div>
+          <div class="worker w1"></div>
+          <div class="worker w2"></div>
+        </div>
+        <p class="body">Ordinary outdoor work on a very hot day. The figures are not documented people.</p>
+        <p class="note">This picture is one kind of outdoor work. The national estimate below covers all sectors.</p>
+      </section>
+
+      <section class="panel">
+        <div class="head">
+          <h2>2 · Work</h2>
+          <span class="badge badge-scene">Conditional</span>
+        </div>
+        <p class="body">Heat can make a usual pace unsafe. Work may slow, move, or pause.</p>
+        <div class="paths">
+          <div class="path path-a">
+            <h3>Can adapt</h3>
+            <p>Hours, breaks, or protections may let the work be completed.</p>
+          </div>
+          <div class="path path-b">
+            <h3>If work cannot be made up</h3>
+            <p>Earnings or food-growing work may come under pressure.</p>
+          </div>
+        </div>
+        <p class="note">Shifting hours is not guaranteed safe. A wider loss is possible, not inevitable.</p>
+      </section>
+
+      <section class="panel">
+        <div class="head">
+          <h2>3 · Evidence</h2>
+          <span class="badge badge-sci">Science</span>
+        </div>
+        <div class="figure">
+          <p class="src">Lancet Countdown 2025 India data sheet</p>
+          <p class="num">247 billion</p>
+          <p class="unit">potential work hours in India in 2024, across all sectors</p>
+          <p class="share"><strong>66%</strong> of that same total is in agriculture</p>
+          <p class="beside">Modelled national estimate, not counted absences. It does not show a loss for one household or farm.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="head">
+          <h2>4 · Inquiry</h2>
+          <span class="badge badge-psi">Optional</span>
+        </div>
+        <p class="layer-label"><span class="badge badge-ap">AP viewpoint</span></p>
+        <p class="ap-copy">An official article published under Acharya Prashant’s byline on 17 October 2026 discusses India’s outdoor work and the possible pressure of heat on earnings and families.</p>
+        <p class="layer-label"><span class="badge badge-psi">PSI reflection</span></p>
+        <p class="question">What, if anything, does this connection between outdoor working conditions and daily life suggest about the well-being of people you care about?</p>
+        <p class="optional">No answer is required.</p>
+      </section>
+
+      <aside class="sources">
+        <p><strong>Sources.</strong> <a href="https://lancetcountdown.org/wp-content/uploads/2025/10/India_Lancet-Countdown_2025_Data-Sheet-2.pdf">Lancet Countdown 2025 India data sheet</a>, indicator 1.1.3. 2024 historical figure; not a later revision.</p>
+        <p><a href="https://acharyaprashant.org/en/articles/climate-denialism-excuses-change-dishonesty-remains-acharya-prashant-on-the-pioneer-1_b38c61860">Climate denialism: Excuses change, dishonesty remains</a>, official AP site, 17 October 2026. Edited article, not a verified spoken quotation.</p>
+        <p>Offline candidate. Not public copy.</p>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
