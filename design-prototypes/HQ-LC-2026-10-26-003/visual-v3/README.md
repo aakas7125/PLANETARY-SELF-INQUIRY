@@ -2,7 +2,7 @@
 
 **Status:** Offline presentation candidate. Not public PSI copy. Not a website feature. Not AP corpus. V2 remains unchanged in [`../visual-v2/`](../visual-v2/).
 
-**Task:** HQ-CURSOR-2026-12-29-002 · Issue #264 · INITIAL-1
+**Task:** HQ-CURSOR-2026-12-29-002 · Issue #264 · CORRECTION-1
 
 **Story prototype:** [`../heat-outdoor-work-story.md`](../heat-outdoor-work-story.md)
 
@@ -10,7 +10,7 @@
 
 V3 keeps the ordinary scene, conditional work consequence, grouped evidence, and optional PSI question. It shortens repeated qualification, labels Science, AP viewpoint, and PSI reflection on the relevant panels, and places the 247 billion and 66% figures in one evidence group.
 
-The national figure is the historical Lancet Countdown 2025 India data sheet estimate for India in 2024, across all sectors. 66% of that same total is in agriculture. The card labels it a modelled national estimate, not counted absences. It does not present 244.08 billion or any derived hour total.
+The national figure is the historical Lancet Countdown 2025 India data sheet estimate of 247 billion potential work hours lost to heat in India in 2024, across all sectors. 66% of that same total is in agriculture. The card labels it a modelled national estimate, not counted absences. It does not present 244.08 billion or any derived hour total.
 
 The AP panel uses the accepted contextual paraphrase: an official article published under Acharya Prashant’s byline on 17 October 2026 discusses India’s outdoor work and the possible pressure of heat on earnings and families. The edited-article caveat is in the source area.
 
@@ -41,8 +41,8 @@ Method: remove `<style>` and `<title>`, strip tags, decode entities, collapse wh
 
 | Layout | V2 visible | V3 visible | V2 body | V3 body |
 |---|---:|---:|---:|---:|
-| Mobile | 310 | 262 | 269 | 220 |
-| Desktop | 386 | 264 | 334 | 222 |
+| Mobile | 310 | 265 | 269 | 223 |
+| Desktop | 386 | 267 | 334 | 225 |
 
 V3 adds the accepted AP paraphrase that V2 did not show in the body. Body copy is still shorter than V2.
 
@@ -50,11 +50,12 @@ V3 adds the accepted AP paraphrase that V2 did not show in the body. Body copy i
 
 Rendered both HTML files in headless Chrome 157 at the layout widths, then exported the PNGs from those same HTML files.
 
-- Mobile PNG: 390 × 1696
+- Mobile PNG: 390 × 1697
 - Desktop PNG: 1180 × 1064
 - Horizontal overflow: 0 on both layouts
 - Source links present in HTML; no script, image, font, or other network resource loaded
-- Exact question, 247 billion, 66%, all-sectors label, and conditional work wording present
+- Exact question, 247 billion, 66%, caption “potential work hours lost to heat in India in 2024, across all sectors”, and conditional work wording present
+- CORRECTION-1 restored that caption on both layouts and re-exported both PNGs; other V3 copy is unchanged
 - 244.08 and derived hour totals absent
 - V2 directory and `heat-outdoor-work-story.md` unchanged against starting main `1b879fc1d5f3444061e437a3215624c441143665`
 - SHA-256 values in `MANIFEST.md` match the four content files

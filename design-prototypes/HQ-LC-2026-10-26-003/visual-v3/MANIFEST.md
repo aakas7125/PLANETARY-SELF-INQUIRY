@@ -1,8 +1,8 @@
 # MANIFEST — heat story visual V3
 
 ```
-f2c3df8908ec55723a54ec3733a45f504bc942761438e519a8fe1b11c7c3f61c  heat-story-v3-mobile.png
-a2f8350f985044d50aaea85abf483d0f10692dc82b4010285d9acc9e1752475d  heat-story-v3-desktop.png
-266ba8a095171d87a8dc8b38c6170835427dcd7ef57e74ec3f41ab439373c42c  heat-story-v3-mobile.html
-3a38c3d6bc031bdfadabcb92e5436c880aa7c82a0243a6aed176a980e06be67a  heat-story-v3-desktop.html
+6d56f98ea4f43e79a422e0c12bb0ff5d223e2466913aacf882c405567a697c60  heat-story-v3-mobile.png
+4d2cfc67be9926258e9120c494958eec5ff608f7ca5ae9a190e98e882bb401a0  heat-story-v3-desktop.png
+5a071708801e9a3e3b68e75aeb8b5835e7dd644b0f966fb1cb6031941502c4a1  heat-story-v3-mobile.html
+b76b758d834e9e06fbac008cf8a512adcd5db46c2b3bc39840631f15274036cf  heat-story-v3-desktop.html
 ```
