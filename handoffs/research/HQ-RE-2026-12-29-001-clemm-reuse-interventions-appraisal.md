@@ -1,6 +1,6 @@
 # HQ-RE-2026-12-29-001 — Clemm smartphone reuse interventions: model, sample, and displacement boundary appraisal
 
-**Issue:** #243 | **Research cycle:** INITIAL-1 | **Date:** 2026-12-29  
+**Issue:** #243 | **Research cycle:** CORRECTION-1 | **Date:** 2026-12-29\
 **Workstream:** Research & Evidence | **Class:** Tier 3 evidence-only appraisal  
 **Starting accepted `main`:** `56cf799f21f112422aceefc8f1848e3547cb9643`  
 **Branch:** `research/hq-re-2026-12-29-001-clemm-reuse-market`  
@@ -11,7 +11,7 @@
 
 **Qualified candidate for Research's evidence/background catalogue; NOT for a default smartphone carbon credit, personal substitution factor, ranking, or V0 financial/repair coefficient.**
 
-Clemm et al. combine **stated choices** from **441 German Prolific-panel respondents** with a stationary 100-user smartphone stock-and-flow model. The preferred hypothetical intervention — **installing new batteries in refurbished phones before resale** — moves the study's modelled new-phone manufacturing throughput from **20.0 to 13.7 phones per year per 100 users** (**31.5% using displayed outputs; reported as 32%**). Three-year warranties yield **16.4**, or **18% lower**. Combining four interventions yields **13.0**, or **35% lower**, not the sum of individual effects. Free data transfer/erasure and trade-in only raise end-of-use recirculation in the model and yield **20.2** and **20.1** annual new phones respectively, rather than reducing production.
+Clemm et al. used **stated choices from 441 German survey respondents** to model annual production for a stationary market of 100 users. **Installing new batteries in refurbished phones before resale** gave the largest reduction of any single measure, from **20.0 to 13.7 new phones per 100 users per year** (31.5% from the displayed figures, reported as 32%). Three-year warranties yielded **16.4** (18% lower). Combining all four interventions yielded **13.0** (35% lower). Overlap limits the additional benefit. With secondhand demand held fixed, data transfer/erasure and trade-in raised recirculation. The model yielded **20.2** and **20.1** new phones per 100 users per year, respectively. It omits any demand response to falling resale prices.
 
 **The 32% is neither an observed factory output change nor a displacement coefficient for one person's purchase.** It is a model response to stated preferences under specific equilibrium, duration, supply-demand and recirculation constraints. The strongest demand scenarios **exhaust the maximum recirculation permitted by the model**, requiring every first-use buyer to make a device available for second use. The reported device average use times **7.3** and **7.7 years** simultaneously exceed the paper's stated **seven-year circular-device durability cap**, an internal limit/tension the authors explicitly acknowledge for the battery case; no independent appendix or sensitivity output was recovered to establish the exact constraint resolution.
 
@@ -48,7 +48,7 @@ The most useful qualitative distinction for PSI is **more used phones made avail
 
 Table 2's lifetime-relevant group Ns sum to **204+94+68+113=479**, consistent with the separate valid duration sample and distinct from Table 3 bracketed baseline group sizes. Observed mean for earlier phone use is **3.21 years** in that use-time sample; full durations (N₀/N₁/N₂/N₃) **3.5 / 3.0 / 2.8 / 3.1 years** respectively, with dispersion and 95% confidence intervals printed in Table 2. These measured owner durations are held **fixed** across hypothetical intervention scenarios. The resulting market-wide device lifetime is calculated from flows and must not be interpreted as measured phone longevity after actual intervention.
 
-**Survey validity ceiling:** no field deployment, retailer sales, confirmed battery replacements, new-phone manufacture reduction, phone reliability follow-up or real-price response measured. Intent-to-behavior error and possible social-desirability bias are unresolved. The paper authors explicitly characterize reported effect sizes as **upper bounds** (§5.4).
+**What the survey can establish.** Respondents described choices they might make. The study did not track intervention purchases, battery replacements, subsequent reliability, factory output or price responses. Social-desirability bias remains possible. Clemm et al. describe the estimated effects as **upper bounds** because intentions may exceed actual uptake ([§4.1, p. 5](https://www.sciencedirect.com/science/article/pii/S0921344926003800/pdf#page=5) and [§5.4, p. 7](https://www.sciencedirect.com/science/article/pii/S0921344926003800/pdf#page=7)). Separately, holding demand fixed may **underestimate supply-side effectiveness** (see §6 below).
 
 ## 4. Model boundary and calibration
 
@@ -77,11 +77,11 @@ Mean use durations by the four user types are taken from the **479** duration ob
 - Demand intervention → preferred secondhand share rises, and supply is **endogenously pushed up** to meet duration cap.
 - Supply intervention → secondhand demand held fixed, with no price-mediated buyer response.
 
-This asymmetry creates a material **scenario-comparison limitation** and biases the supply-only results downward under plausible real price responses. The paper acknowledges this in §5.4.
+This asymmetry limits comparisons between interventions. If more used phones for sale reduce prices and attract additional buyers, the model may understate the effectiveness of the supply measures (Clemm §§5.1 and 5.4).
 
 ## 5. Exact scenario table and reproducible displayed arithmetic
 
-Values from **Fig.1 textual panel labels** and **Table 3 (printed p.5)**. Differences computed from displayed **20.0 baseline**; rounded percentages need not match authors' calculations from unrounded model internals.
+Clemm reports annual manufacturing in [§4.1 and Fig. 1a–f, p. 5](https://www.sciencedirect.com/science/article/pii/S0921344926003800/pdf#page=5) and shares, use times and reuse intensity in [Table 3, p. 6](https://www.sciencedirect.com/science/article/pii/S0921344926003800/pdf#page=6). Percentage changes below use the displayed **20.0 baseline**. Rounding can affect the comparison with published percentages.
 
 | Scenario | Annual new units /100 users | Difference vs 20.0 | Source-stated model effect | Share buying secondhand | Market TPU, years | Reuse intensity (users/device) |
 |---|---:|---:|---|---:|---:|---:|
@@ -111,13 +111,17 @@ This unresolved consistency question places **further caution on the exact magni
 
 ## 6. Sensitivity, overlap and what is missing
 
-**Main article includes explicit constraints, not a complete exposed numerical sensitivity suite.** §5.4 reports:
-- Convenience panel skew: 68% aged 18–39; urban overrepresented.
-- Stated rather than revealed preferences → upper-bound effects.
-- Fixed population, one phone per user, market equilibrium.
-- Mean per-owner use durations treated as point estimates; Table 2 SDs/95% CIs were **not propagated** through market results.
-- Demand vs supply effects are mechanically asymmetric, by construction.
-- No price in intervention descriptions and no endogenous resale/new market price, limiting especially supply-side inferences.
+[Clemm §5.4, p. 7](https://www.sciencedirect.com/science/article/pii/S0921344926003800/pdf#page=7) identifies two sources of uncertainty that can point in different directions.
+
+- **Intentions may overstate uptake.** Some people who say they would change their behavior may never do so. This motivates the authors’ **upper-bound** caution for estimates based on stated choices.
+- **Fixed demand may understate supply-side effectiveness.** For the battery and warranty scenarios, the model can raise recirculation to meet a durability constraint. For data services and trade-in, it holds secondhand demand fixed. An increase in supply could lower prices and attract buyers, a response the model omits. The authors therefore treat the estimated effectiveness of these supply measures as an **approximate lower bound**.
+
+The two cautions concern different mechanisms. Neither provides a statistical interval or fixes the direction of the net effect on actual production. The lower-bound caution sets no floor on the number of phones manufactured.
+
+**Other limitations in §5.4**
+
+- The convenience sample skewed young (68% aged 18–39) and urban. The intervention descriptions omitted prices.
+- The model assumes equilibrium, a fixed population and one phone per user. It uses mean durations without propagating the variation or 95% confidence intervals in Table 2 into production estimates.
 - Baseline reports previous-phone acquisition, while acquisition counterfactuals ask about current phone.
 - Source expressly calls for field/retailer experiments, price endogenization and cross-country replication.
 
@@ -131,12 +135,15 @@ This unresolved consistency question places **further caution on the exact magni
 |---|---|---|
 | Research question | If four specified **hypothetical** interventions shifted purchase/recirculation intentions, what could market production do? | What is the **current modelled aggregate** secondhand-market effect with empirically estimated use durations, imperfect substitution and rebound? |
 | Survey/method | Prolific Germany **441 preference** / **479 lifetime** cases, fielded 2025; coupled to stationary market flow; four experimental **vignette/counterfactual questions**, not randomized real purchases | Separate U.S. behavioral/market surveys and flow model; includes hypothetical no-secondhand substitution and rebound; published *Communications Earth & Environment* (2026), DOI `10.1038/s43247-025-03170-8`. |
-| Baseline output | **20** new devices per year per 100 simulated users | **37→31** new units per 100 consumers/year when comparing U.S. baseline no-reuse and reuse market scenarios; about **15%** reduction due to actual reused-market structure under model assumptions. |
+| Annual production | **20** new devices per year per 100 simulated users | Fig. 1 (p. 2) reports **about 15% lower demand for new phones** with reuse relative to the no-reuse market. The rounded flows are **37** without reuse and **31** with reuse per 100 users per year. |
 | Secondary purchase | **34%** previously acquired phone secondhand (used OR refurbished as one aggregate flow) | **25%** U.S. consumers acquire secondhand in its source-model assumptions. |
-| Reuse and displacement | Conditional new-production difference under modelled intervention scenario, not “new displaced per secondhand purchase”; **−32%** battery scenario **not** an individual displacement rate | **D≈0.40** fewer manufactured new devices **per secondhand transaction** under its *market-specific scenario*, despite **98%** surveyed secondhand buyers claiming they would otherwise buy new. Distinguishes intention from actual market displacement. |
+| Reuse and displacement | The battery scenario models a **32%** reduction in annual production relative to baseline. It gives no displacement rate per purchase. | Fig. 1 (p. 2) reports **D≈0.40** fewer new phones manufactured **per secondhand transaction** in the U.S. model. Separately, **98%** of surveyed secondhand buyers said they would otherwise buy new (p. 3). |
 | Time/service | TPU baseline 5.0, battery 7.3, combined 7.7 years market-average; cap tension noted | U.S. current average use time **~3.2 years**; secondhand participation/shorter ownership periods reduce potential benefit; source's alternative lifetime scenarios separately scoped. |
-| CO₂e implications | **No GWP/LCA emissions calculated** by Clemm; manufacturing throughput only | U.S. aggregate carbon impacts estimated within its own system model; neither 34% U.S. reduction nor D=.40 is a generic PSI credit. |
+| Annual footprint per reuse participant | Clemm calculated no GWP (§3.2). | **About 34% lower** non-operational emissions under allocation by time of use. For the same group of reuse participants, the model estimates **11.9 kg CO₂e per user per year** without reuse and **7.9** with reuse (p. 3 and Table 1, p. 4). |
+| Market-wide emissions | Clemm estimated phone flows only. | **About 14% lower** total non-operational smartphone emissions across the modelled U.S. market with reuse, relative to a market without reuse. Fig. 2 (p. 3) accounts for rebound and transfers between users. |
 | Transfer limit | Cannot export Germany willingness proportions, 32% scenario reduction, 7-year cap or grouped secondary category into arbitrary country/phone purchase | Cannot import U.S. D≈0.40 as German market conversion, one-to-one purchase attribution or generic direct climate value. |
+
+[Amatuni et al., printed pp. 2–4](https://repository.tudelft.nl/file/File_20598c1e-878f-4905-821e-a683aed20920?preview=1) exclude use-phase emissions from both footprint comparisons. The **34%** calculation uses the hypothetical **11.9** baseline for participants. The **13.5 kg CO₂e per year** in Table 1 describes a different group, current linear users. None of these U.S. estimates gives a personal PSI credit.
 
 **PSI account boundary:** `SECONDARY_PATHWAYS_V0.md` governs `DIRECT_CUTOFF_PROSPECTIVE`, keeps `used_secondhand` separate from `refurbished`, and excludes earlier manufacture from direct acquisition **without calling it avoided production**. `EMPIRICAL_SMARTPHONE_V0.md` prohibits automatically awarding 1:1 displaced new manufacturing. A **scenario-level reduction in manufacturing** is a consequential market counterfactual, separate from a **person-level direct intervention burden**. A percentage of modelled smartphones is not a percent of kilogram emissions without separate LCA and material-flow boundaries.
 
@@ -149,7 +156,7 @@ This unresolved consistency question places **further caution on the exact magni
 | Battery refurbished replacement `20.0→13.7` / ~32% | **Reported and arithmetic checked**, no independent appendix reproduction | **MODEL_SCENARIO_ONLY; HOLD_AS_V0_NUMERIC_CLAIM**; not carbon credit or observed production |
 | Warranty `20.0→16.4` / 18% | **Reported and arithmetic checked** | **MODEL_SCENARIO_ONLY; HOLD_AS_V0_NUMERIC_CLAIM** |
 | Combined `20.0→13.0` / 35% | **Reported and arithmetic checked**, overlap/recirculation ceiling | **MODEL_SCENARIO_ONLY; HOLD_AS_V0_NUMERIC_CLAIM** |
-| Data services/trade-in not reducing production | **Reported, applies when secondhand demand fixed** | **CONDITIONAL_MODEL_FINDING**; not proof schemes fail in real price-responsive markets |
+| Data services and trade-in left production at or above baseline in the model | **Fixed secondhand demand and no price feedback** (Clemm §§5.1, 5.4) | **CONDITIONAL_MODEL_FINDING**. The model may underestimate supply-side effectiveness if lower prices attract buyers. The real-world direction and size remain uncertain. |
 | Refurbished batteries increase performance confidence | **Stated choice response + qualitative mechanism consistent with cited literature** | **QUALIFIED_EDUCATIONAL_CONTEXT**; no guarantee for any actual refurbished phone |
 | Exactly 32% of real German new-phone manufacture avoided | **Not observed** | **REJECT** |
 | A purchaser of one refurbished phone avoids 0.32 or 1.00 new phones | **No such parameter or transfer** | **REJECT** |
@@ -173,18 +180,22 @@ This is **Research-proposed copy only**, *not* approved AP/product wording. It s
 | CLEMM-02 | Battery claim used in UX | Refurbished-with-new-battery **purchase assurance**, not repair of currently owned device. |
 | CLEMM-03 | Price or warranty question | No universal price ratio, repair quote, or service-life proof inferred from model. |
 | CLEMM-04 | Used versus refurbished | Do not merge accepted PSI pathways merely because study groups them as secondhand. |
-| CLEMM-05 | Market intervention chart | Supply-only no-production-reduction claim always conditional on **fixed secondary demand/prices**. |
+| CLEMM-05 | Market intervention chart | Explain fixed secondhand demand, omitted price feedback and possible underestimation of supply-side effectiveness. Keep the intention–behavior caveat separate. |
 | CLEMM-06 | Multiple measures | Do not sum 32+18+other or award avoided manufacture per transaction. |
 | CLEMM-07 | Circular-service duration | No transfer of 7-year cap or TPU to visitor's remaining adequate service; show cap/model tension if exact output repeated. |
 | CLEMM-08 | Secondary direct burden | `DIRECT_CUTOFF_PROSPECTIVE`, no past-manufacture negative credit and no unsupported default acquisition kg CO₂e. |
-| CLEMM-09 | Amatuni `D≈0.40` | U.S.-specific, never a Clemm coefficient/German market transfer or personal credit. |
+| CLEMM-09 | Amatuni U.S. comparisons | Separate the annual participant footprint (34%), market emissions (14%), new production (15%) and displacement per secondhand transaction (D≈0.40). Keep all four outside personal credits and German model inputs. |
 | CLEMM-10 | Case country unknown | Preserve generic uncertainty/no personal probability, no automatic Germany import. |
 | CLEMM-11 | Main paper denominator | Distinguish preference 441 / duration 479; unresolved `291 of 442` typo noted. |
 | CLEMM-12 | Sources unavailable | Do not claim Annex 1/2 or exact supplementary sensitivities independently checked; HQ requires a new qualified evidence task if needed. |
 
 ## 10. Onboarding, validation and honest return
 
-**Fresh intake and authority:** Main `56cf799f21f112422aceefc8f1848e3547cb9643` checked before execution. Issue #243 explicitly `READY_FOR_RESEARCH`, Owner approval NO and evidence-only scope. No duplicate `HQ-RE-2026-12-29-001` task branch/PR found. Root Constitution and Owner Control were consulted; mandatory specialist onboarding read and **actual pinned file/blob attestation posted on Issue #243 before branch/claim**. Issue #241 and 12 December comment, #243 HQ preflight, prior accepted U.S. Amatuni treatment read; #240 is separate non-executable Fairphone source intake. Open HQ PR #242/#244 documentation changes were not treated as Research instructions.
+**INITIAL-1 intake and authority**
+
+Main `56cf799f21f112422aceefc8f1848e3547cb9643` checked before execution. Issue #243 explicitly `READY_FOR_RESEARCH`, Owner approval NO and evidence-only scope. No duplicate `HQ-RE-2026-12-29-001` task branch/PR found. Root Constitution and Owner Control were consulted; mandatory specialist onboarding read and **actual pinned file/blob attestation posted on Issue #243 before branch/claim**. Issue #241 and 12 December comment, #243 HQ preflight, prior accepted U.S. Amatuni treatment read; #240 is separate non-executable Fairphone source intake. Open HQ PR #242/#244 documentation changes were not treated as Research instructions.
+
+For [CORRECTION-1](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245#pullrequestreview-6545294011), Research [rechecked the pinned inputs](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243#issuecomment-8188051375) and reused the same PR. Clemm’s §5.4 was available through indexed publisher PDF text. The direct PDF link showed a download page. Amatuni’s Figs. 1–2 and Table 1 were checked visually in the TU Delft copy. The estimates and original replication limits are unchanged.
 
 **Blob-pinned source reads (at starting main):**
 - `PROJECT_CONSTITUTION.md` — `4acece91accae25a11397460ae66cdfa6c826826`;
