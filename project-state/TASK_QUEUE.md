@@ -2,9 +2,9 @@
 
 ## Current disposition — 29 December 2026
 
-- **Research** [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) is READY_FOR_RESEARCH. Execute the Clemm appraisal, then review the returned exact PR head. #241 remains the intake source. Mohan and repair timing stay candidates.
+- **Research** [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) is READY_FOR_RESEARCH for CORRECTION-1 on [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245). HQ requested two source-scope corrections to the returned Clemm appraisal. Review the corrected head. #241 remains the intake source. Mohan and repair timing stay candidates.
 - **Research intake** [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240) holds the Fairphone 5 configuration/supplement provenance gap. The EEA generation series is a separate accounting boundary. Neither is authorized for adoption.
-- **HQ review** [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242) remains open. Coordinated reconciliation proposed. [#225](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/225) is merged as a bounded report. [#238](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/238) and [#239](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/239) are merged as offline heat artifacts. Human results and deployed revision remain unverified.
+- **HQ review** [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) carries forward the orientation changes reviewed in [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242). Follow the linked PRs for their disposition. [#225](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/225) is merged as a bounded report. [#238](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/238) and [#239](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/239) are merged as offline heat artifacts. Human results and deployed revision remain unverified.
 - **Implementation** No active Cursor, Local Codex or AP assignment observed. #1 remains historical. Feedback/backlog #148, #157, #180, #181 and #209 are intake.
 
 ## Historical disposition — Ledger accessibility accepted; R4 preparation complete,2026-10-18

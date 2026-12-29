@@ -4,8 +4,8 @@ Last updated: 29 December 2026. Verify live Issues and PRs before action.
 
 | Workstream | Current disposition |
 | --- | --- |
-| Project HQ | Reviewed #242. Coordinated orientation and agent onboarding changes await independent review. |
-| Research & Evidence | #243 ready. #240/#241 are intake; #225 report merged within its qualified scope. |
+| Project HQ | [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) consolidates the orientation refresh from [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242) and records independent review routing. |
+| Research & Evidence | [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) routed two corrections on [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245). #240 and #241 hold research leads. #225 report merged within its qualified scope. |
 | AP Framework & Corpus | No active authorized task observed. |
 | Cursor and Local Codex | No active authorized implementation task observed. |
 | UX and human walkthroughs | Offline heat artifacts #238/#239 merged. Unprimed homepage observation and post-fix Ledger retest depend on human participation, with deployment verification for Ledger. |
