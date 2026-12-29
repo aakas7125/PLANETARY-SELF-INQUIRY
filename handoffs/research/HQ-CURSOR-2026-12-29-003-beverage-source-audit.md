@@ -26,7 +26,7 @@ No further source hunt was made beyond recovering the EFSA original and confirmi
 | Record | Publication type | What the numbers or findings are | Inventory reproduction in this audit |
 | --- | --- | --- | --- |
 | ifeu 2020 | Institute expertise / overview report | Modelled ecological footprints for foods sold in Germany, reference year 2019 | None. Published tables and method text only. |
-| DGE 2024 | Peer-reviewed DGE position statement, *Ernährungs Umschau* 2024; 71(12): 162–181 | Secondary compilation. Table 2 cites ifeu [144]. Nutrition discussion uses other cited surveys. | None. |
+| DGE 2024 | Expert-consensus DGE position statement, *Ernährungs Umschau* 2024; 71(12): 162–181. Published in the journal’s peer-review section, but PDF p. 1 states that Ernährungs Umschau position statements are not subject to the ordinary peer-review process because experts have already evaluated, discussed and agreed them. | Secondary compilation. Table 2 cites ifeu [144]. Nutrition discussion uses other cited surveys. | None. |
 | Geburt et al. 2022 | Open-access LCA article, *Sustainability* 2022, 14, 8424 | Modelled LCA from named databases, with a later nutritional-index transformation | None. Database inventories were not re-run. |
 | EFSA AHAW 2023 | EFSA Scientific Opinion, *EFSA Journal* 2023;21(5):e7993 | Literature review plus expert opinion on dairy-cow welfare | Not applicable. No beverage LCA. |
 
@@ -36,7 +36,7 @@ Inspected locations in the original PDF: title and imprint (PDF pp. 1–2); cont
 
 ### 1.1 Table 2 — requested rows
 
-Caption as printed: “Tabelle 2: CO2-Fußabdrücke von ausgewählten Milch-, Ei- und Milchersatzprodukten „an der Supermarktkasse“ in Deutschland in Kilogramm CO2-Äquivalenten pro Kilogramm Lebensmittel. Bezugsjahr: 2019.”
+Caption paraphrase: Table 2 reports CO2 footprints of selected milk, egg and milk-substitute products at the German supermarket checkout, in kilograms of CO2 equivalents per kilogram of food, reference year 2019.
 
 Unit: kg CO2-Äq. / kg Lebensmittel. Geography: Germany. System boundary named in the caption: supermarket checkout.
 
@@ -50,7 +50,7 @@ PDF table extraction confirmed the same names and figures. Decimal commas are as
 
 ### 1.2 Table 7 — requested rows
 
-Caption as printed: “Tabelle 7: Phosphat-, Flächen- und Wasser-Fußabdrücke sowie Energiebedarfe ausgewählter Lebensmittel „an der Supermarktkasse“ in Deutschland, jeweils pro Kilogramm Lebensmittel (LM). Bezugsjahr: 2019.”
+Caption paraphrase: Table 7 reports phosphate, land and water footprints plus energy demand for selected foods at the German supermarket checkout, each per kilogram of food, reference year 2019.
 
 | Nr. | Lebensmittel | Phosphat-Fußabdruck [g Phosphatgestein-Äq. / kg LM] | Flächen-Fußabdruck [m² · a Naturflächenbelegung / kg LM] | Wasser-Fußabdruck [L Wasser-Äq. / kg LM] | Energiebedarf [kWh Primärenergie-Äq. / kg LM] |
 | --- | --- | --- | --- | --- | --- |
@@ -84,11 +84,11 @@ Other inspected limits. Phosphate, land, water and energy were calculated for 35
 
 Inspected locations: PDF p. 1 citation and abstract; Table 1 note on PDF p. 5; environment chapter and Table 2 on PDF pp. 9–10 (journal pp. 170–171); nutrition/fortification summary on PDF pp. 12–13; reference 144 on PDF p. 19.
 
-Publication type: DGE position statement, peer-review section of *Ernährungs Umschau international* 12/2024. Authors: Margrit Richter, Anne Carolin Schäfer, Ute Alexy, Johanna Conrad, Bernhard Watzl on behalf of the DGE. Citation printed: Richter M et al., *Ernahrungs Umschau* 2024; 71(12): 162–81.
+Publication type: expert-consensus DGE position statement, published in the peer-review section of *Ernährungs Umschau international* 12/2024. PDF p. 1 states that position statements in that journal are not subject to the ordinary peer-review process because they have already been evaluated, discussed and widely agreed by experts. Authors: Margrit Richter, Anne Carolin Schäfer, Ute Alexy, Johanna Conrad, Bernhard Watzl on behalf of the DGE. Citation printed: Richter M et al., *Ernahrungs Umschau* 2024; 71(12): 162–81.
 
 ### 2.1 Table 2 transcription
 
-Caption: “Tab. 2: Environmental impact of cow’s milk and plant-based milk alternatives per kilogram of food [144]”. Footnote: “a: years; ESL: extended shelf-life; these products have a longer shelf-life than fresh milk; n/a: not available;.”
+Caption paraphrase: DGE Table 2 lists environmental impacts of cow’s milk and plant-based milk alternatives per kilogram of food, citing source [144]. Footnote: “a: years; ESL: extended shelf-life; these products have a longer shelf-life than fresh milk; n/a: not available;.”
 
 | Product | GHG [kg CO2 equivalents/kg] | Phosphate footprint [g phosphate rock equivalent/kg] | Area footprint [m2 * a natural area occupancy/kg] | Water footprint [L water equivalent/kg] | Energy requirement [kWh primary energy equivalent/kg] |
 | --- | --- | --- | --- | --- | --- |
@@ -208,6 +208,7 @@ Wiley DOI pages were inaccessible here; PMC HTML and XML of the same DOI were us
 - Re-read Geburt §§2.1–2.3 and 3.9–3.10, Table 2 and Table 4 from the publisher PDF, and cross-checked §2.1 wording against the MDPI HTML.
 - Re-read EFSA abstract, Summary, uncertainty assessment and Assessment 3 conclusions from PMC XML, and confirmed Summary presence on the PMC HTML.
 - Confirmed no PDF or source dataset is added to the repository.
+- CORRECTION-1: re-read DGE PDF p. 1 peer-review statement on the same retrieved PDF (SHA-256 `f54d6ec3e7c24b24307699a416789a342347fe34daa4ae479e7ca7cc503e9693`); classified DGE 2024 as an expert-consensus position statement published in the peer-review section but exempt from ordinary journal peer review. Paraphrased long verbatim table captions. Did not re-extract tables or add findings. Numeric rows, labels and units unchanged.
 
 ## Actual governance reads for this cycle
 
