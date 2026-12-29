@@ -1,16 +1,14 @@
 # Workstream Status
 
-Last updated:2026-10-18. Current execution is governed by the fresh Issues/PRs and TASK_QUEUE.md; the historical migration table below is not an active executor inventory.
+Last updated: 29 December 2026. Verify live Issues and PRs before action.
 
 | Workstream | Current disposition |
-|---|---|
-| Project HQ | #216/PR217 accepted/merged with exact/postmergeCIpass; R4 source entry mapping and unprimed-evidence gap prepared |
-| Cursor | #216/PR217 accepted/closed; no active task or wake |
-| Research & Evidence | #210/PR211 accepted/closed; no active Research task, no goods calibration adopted |
-| AP Framework & Corpus | #201/PR#203 accepted, no immediate corpus/UI addition and no active AP task |
-| Local Codex | No active authorized PSI task observed |
-| UX continuation | R4 source preparation complete; unprimed homepage observation remains human dependency. R3 production and R4/R5 implementation unselected |
-| Human walkthrough | Voluntary Owner-arranged review remains available; no comprehension validation or recruitment by HQ |
+| --- | --- |
+| Project HQ | [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) consolidates the orientation refresh from [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242) and records independent review routing. |
+| Research & Evidence | [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) routed two corrections on [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245). #240 and #241 hold research leads. #225 report merged within its qualified scope. |
+| AP Framework & Corpus | No active authorized task observed. |
+| Cursor and Local Codex | No active authorized implementation task observed. |
+| UX and human walkthroughs | Offline heat artifacts #238/#239 merged. Unprimed homepage observation and post-fix Ledger retest depend on human participation, with deployment verification for Ledger. |
 
 ## Historical migration snapshot — 2026-09-06
 

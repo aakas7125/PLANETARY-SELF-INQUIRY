@@ -1,6 +1,13 @@
 # Task Queue
 
-## Current disposition — Ledger accessibility accepted; R4 preparation complete,2026-10-18
+## Current disposition — 29 December 2026
+
+- **Research** HQ routed two source-scope corrections to Research & Evidence on the Clemm appraisal. See [#243](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/243) for CORRECTION-1 status and [#245](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/245) for the returned report and review. #241 remains the intake source. Mohan and repair timing stay candidates.
+- **Research intake** [#240](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/240) holds the Fairphone 5 configuration/supplement provenance gap. The EEA generation series is a separate accounting boundary. Neither is authorized for adoption.
+- **HQ review** [#244](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/244) carries forward the orientation changes reviewed in [#242](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/242). Follow the linked PRs for their disposition. [#225](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/225) is merged as a bounded report. [#238](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/238) and [#239](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/239) are merged as offline heat artifacts. Human results and deployed revision remain unverified.
+- **Implementation** No active Cursor, Local Codex or AP assignment observed. #1 remains historical. Feedback/backlog #148, #157, #180, #181 and #209 are intake.
+
+## Historical disposition — Ledger accessibility accepted; R4 preparation complete,2026-10-18
 
 - **[#216 / PR217 ACCEPTED/closed](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/pull/217)** at exactheade33e8b6d57ae5e7d6cc9235d1db70196b586b1a2, review5563136412, merge `d4e9db6adf5b4d2da9c9135bd0eb1de72deac68e`. Both sourcepatches/fullreturn/terminallease/fivePNGs and08146a66->e33 evidence-onlytail reviewed. Exact Flight/Road/Home accessible names and one existingflighthelper association; sharedslider/calc/store/places unchanged. Visiblecopy/layout/state/EV/goods exclusion unchanged. HQ focusedLedger18/18 passed; executor baseline/candidateAX/keyboard/reset/contrast evidence inspected, no independentHQbrowser/screenreader/WCAG/human claim.
 - ExactCI39099681338/job117593202312 and postmergeCI39130701050/job117685088480 passed pinnedinstall/unchangedlock/tests/lint/typecheck/build. Mergedapp02bea3f6e81ab4adc96816626e57bdfd942f7c97. Noactive067run, correction, model/spendingchange or duplicatewake; stalePRlease-only/IssueREADY superseded by actualreturn/acceptance.

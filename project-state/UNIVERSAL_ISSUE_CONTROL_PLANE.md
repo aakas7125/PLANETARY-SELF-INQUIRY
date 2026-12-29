@@ -134,6 +134,14 @@ When HQ finds a meaningful `VERIFIED_FOR_HQ_REVIEW` or `BLOCKED` result, prerequ
 
 Routine receiving-state updates, governance records, task publication, acceptance/rejection, push authorization, and qualifying HQ-reviewed merges should be completed in the same work chunk when their conditions are already satisfied. A routine qualifying merge does not require another owner prompt. No artificial work should be created.
 
+### Execution delegation and independent review of HQ-authored PRs
+
+Owner direction effective 29 December 2026. Project HQ uses the existing workstreams and task channels. Assign substantive execution whenever practical to Cursor for implementation, repository improvements, documentation and maintenance, Local Codex for suitable bounded technical work, Research & Evidence for empirical research and validation, or AP Framework & Corpus for philosophical research and source integrity. HQ retains planning, coordination, independent review, acceptance, merging and progression. Routine delegation needs no separate Owner approval. Task authority, dispatch and specialist onboarding continue to apply.
+
+When HQ authors a PR, HQ arranges a separate Work session or an independent review subagent where supported. The reviewer starts with fresh context and canonical repository evidence, inspects the actual diff, verifies authorization, scope, acceptance criteria, exact head, validation and dependencies, and records the disposition on GitHub. Resolve findings through bounded corrections and review the resulting head. The independent reviewer accepts and merges qualifying work under [Owner Control](../OWNER_CONTROL.md) and reconciles the linked records. Author verification cannot fill the independent review gate.
+
+If an independent session cannot be launched, give the Owner a ready-to-paste prompt with the PR, authorized scope, governing records, acceptance checks and current blockers. Continue other authorized work. The Constitution, domain approvals, privacy, spending, public release and all Owner-controlled decisions retain their existing gates.
+
 ### HQ active-progression rule
 
 Project HQ must not stop at an intermediate state whose next action is itself an

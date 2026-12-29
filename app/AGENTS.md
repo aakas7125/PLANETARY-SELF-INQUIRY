@@ -1,3 +1,7 @@
+# PSI scope
+
+Read [root AGENTS.md](../AGENTS.md) for all PSI work. The legacy instructions below apply only during an explicitly authorized Grok App Builder sandbox task. In a regular Work/Codex session, they impose no persona, preview or startup contract, tooling, data/auth setup, spending, deployment or platform changes. Preserve existing integration code unless the authorized task requires a change.
+
 # App Builder Workspace
 
 **The single source of truth** for the App Builder sandbox contract. You are
