@@ -7,7 +7,7 @@
 - Starting main SHA: `e120d6d85d32ae8d3be5c13ddfcee691d7a5dc9f`
 - Branch: `cursor/hq-cursor-2026-12-31-001-sticky-story-frame`
 - VALIDATED_IMPLEMENTATION_HEAD: `11dd9e15c9d4c41c4357e406e9378b450bdfd53f`
-- EVIDENCE_RETURN_HEAD: recorded on the cycle lease after this evidence commit
+- EVIDENCE_RETURN_HEAD: 
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
