@@ -106,7 +106,7 @@ Opened `file:///agent/repos/PLANETARY-SELF-INQUIRY/design-prototypes/HQ-CURSOR-2
 - Current app name fields default to `You`, `The one beside you`, `A child`, `A parent`, matching the live homepage
 - Physical trackpad pinch / browser-zoom and physical swipe remain pending beyond the handler-level Ctrl-wheel and synthetic wheel tests
 - Compact mobile picture window uses a stacked warming flow; ordinary reading keeps the 010/007 in-flow layout
-- Routine CI is path-filtered; this return does not claim hosted CI passed
+- Routine CI is path-filtered to `app/**` and `.github/workflows/app-routine.yml`; hosted check runs on the implementation and return heads were 0. This return does not claim hosted CI passed. ROUTINE_CI: NOT_APPLICABLE
 
 ## Discrepancies
 
