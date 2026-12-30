@@ -7,7 +7,8 @@
 - Starting main SHA: `af2aa8070301f767eb3d9cec03dafaec932b2edf`
 - Branch: `cursor/hq-cursor-2026-12-30-007-climate-income-clarity`
 - VALIDATED_IMPLEMENTATION_HEAD: `e685b4a260a88354f500f3608df666403d0193f0`
-- EVIDENCE_RETURN_HEAD: 
+- EVIDENCE_RETURN_HEAD: `9e8c2354b25997fdad45c837a5d82861cf76f2ba`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
