@@ -1,0 +1,7 @@
+STATE: CURSOR_WORKING
+TASK_ID: HQ-CURSOR-2026-12-30-002
+ISSUE: 269
+CYCLE: INITIAL-1
+STARTING_MAIN: d17fd0baa64cf6efa49a38a9a9f6a7ed84140355
+BRANCH: cursor/hq-cursor-2026-12-30-002-climate-primary-pages-appraisal
+Self-merge: NO
