@@ -8,7 +8,8 @@
 - Prior reviewed head: `0ddf4be7ebbff6d929e249ae4188133e52e17a90`
 - Branch: `cursor/hq-cursor-2026-12-30-005-climate-everyday-story`
 - VALIDATED_IMPLEMENTATION_HEAD: `c9060440f14a7e105d3873b9315b2bc6c9280582`
-- EVIDENCE_RETURN_HEAD: recorded in the following metadata-only commit
+- EVIDENCE_RETURN_HEAD: `b1275ce1380cc520038168cf57e1a62debbe66ed`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
