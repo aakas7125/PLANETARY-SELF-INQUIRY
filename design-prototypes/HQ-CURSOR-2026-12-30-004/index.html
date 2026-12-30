@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Climate Change &amp; Injustice — offline story</title>
+  <style>
+    :root {
+      --bg: #f2eee4;
+      --paper: #f7f3ea;
+      --card: #ebe6d8;
+      --ink: #161410;
+      --muted: #6f6a61;
+      --line: #d4cec0;
+      --pine: #2d4a3c;
+      --pine-soft: #dfe8e2;
+      --clay: #8c4a32;
+      --heat: #b85c38;
+      --heat-soft: #f3e4d8;
+      --science: #2f4d66;
+      --science-soft: #e7eef4;
+      --psi: #4e4160;
+      --psi-soft: #efeaf4;
+      --focus: #2d4a3c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 8.25rem; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    a { color: var(--pine); }
+    a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.5rem;
+      background: var(--pine);
+      color: #f3efe6;
+      padding: 0.4rem 0.7rem;
+      z-index: 20;
+      transform: translateY(-200%);
+    }
+    .skip:focus, .skip:focus-visible { transform: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 92%, white);
+    }
+    .bar {
+      max-width: 42rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.7rem;
+      padding: 0.5rem 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-size: 1.02rem;
+    }
+    .mark {
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 1px solid color-mix(in srgb, var(--pine) 40%, transparent);
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      place-content: center;
+      gap: 0.1rem;
+      padding: 0.34rem;
+    }
+    .mark i { width: 0.26rem; height: 0.26rem; border-radius: 999px; background: var(--pine); display: block; }
+    .mark i:last-child { background: var(--clay); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.1rem 0.15rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.42rem;
+      border-radius: 0.4rem;
+    }
+    nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+    .notice {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0.35rem 1rem 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    main { max-width: 42rem; margin: 0 auto; padding: 0.85rem 1rem 2.2rem; }
+    .view { display: none; scroll-margin-top: 8.25rem; }
+    .view:target { display: block; }
+    #home { display: block; }
+    html:has(#story:target) #home,
+    html:has(#climate-change:target) #home,
+    html:has(#climate-injustice:target) #home { display: none; }
+    html:has(#climate-change:target) #story,
+    html:has(#climate-injustice:target) #story { display: block; }
+    .kicker {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h1, h2, h3 {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    h1 { font-size: clamp(1.55rem, 5vw, 2.2rem); }
+    h2 { font-size: 1.22rem; margin-top: 0.15rem; }
+    h3 { font-size: 1rem; }
+    .lead { color: var(--muted); margin: 0.65rem 0 0; }
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.85rem 0 0.2rem;
+    }
+    .jumps a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px var(--line);
+      color: var(--ink);
+    }
+    section.block {
+      margin-top: 1.15rem;
+      scroll-margin-top: 8.25rem;
+    }
+    .seq {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      html { scroll-padding-top: 6.5rem; }
+      .view, section.block { scroll-margin-top: 6.5rem; }
+      .seq { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; }
+      nav a { font-size: 0.86rem; padding: 0.4rem 0.55rem; }
+    }
+    .step {
+      background: var(--paper);
+      border-radius: 0.8rem;
+      padding: 0.65rem 0.7rem 0.75rem;
+    }
+    .step svg { width: 100%; height: 3.6rem; display: block; }
+    .seq-arrow {
+      display: none;
+      align-self: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    @media (min-width: 640px) {
+      .seq-arrow { display: block; }
+    }
+    .pair {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+    }
+    @media (min-width: 560px) {
+      .pair { grid-template-columns: 1fr 1fr; }
+    }
+    .stat {
+      background: var(--card);
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.85rem 0.85rem;
+    }
+    .stat.paper { background: var(--paper); }
+    .num {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-size: clamp(1.45rem, 4vw, 1.9rem);
+      letter-spacing: -0.03em;
+      margin: 0.1rem 0;
+    }
+    .scope { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--muted); }
+    .src { margin: 0.4rem 0 0; font-size: 0.8rem; }
+    details { margin-top: 0.55rem; }
+    details:not([open]) > :not(summary) { display: none !important; }
+    summary { cursor: pointer; color: var(--pine); font-size: 0.86rem; }
+    details p, details ul, details li { font-size: 0.84rem; color: var(--muted); }
+    .bars { display: grid; gap: 0.55rem; margin-top: 0.55rem; }
+    .bar-row { display: grid; gap: 0.15rem; }
+    .bar-label { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
+    .track {
+      height: 0.65rem;
+      background: #ddd6c6;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .fill {
+      display: block;
+      height: 100%;
+      background: var(--pine);
+      border-radius: 999px;
+      position: relative;
+      z-index: 1;
+    }
+    .fill.alt { background: var(--heat); }
+    .uncert {
+      display: block;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: color-mix(in srgb, var(--pine) 32%, white);
+      border-radius: 999px;
+    }
+    .uncert.alt { background: color-mix(in srgb, var(--heat) 32%, white); }
+    .range {
+      display: block;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: color-mix(in srgb, var(--pine) 55%, white);
+    }
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .share {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .eco {
+      margin-top: 0.7rem;
+      background: var(--paper);
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.8rem 0.85rem;
+    }
+    .eco svg { width: 100%; height: auto; display: block; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.7rem;
+      text-decoration: none;
+      background: var(--pine);
+      color: #f3efe6;
+      font-size: 0.92rem;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--pine);
+      box-shadow: inset 0 0 0 1px var(--pine);
+    }
+    .paths {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+    @media (min-width: 560px) {
+      .paths { grid-template-columns: 1fr 1fr; }
+    }
+    .psi-box {
+      margin-top: 1.15rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.9rem;
+      background: var(--psi-soft);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 1rem 1.1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    ul.plain { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Protect Four
+      </a>
+      <nav aria-label="Offline prototype destinations">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#story" data-view="story">Climate Change &amp; Injustice</a>
+        <a href="#home-ledger">Ledger</a>
+        <a href="#home-phone">Phone inquiry</a>
+      </nav>
+    </div>
+  </header>
+  <p class="notice">Offline candidate only. Not the live site, and not adopted public copy.</p>
+
+  <main id="main">
+    <section class="view" id="home" aria-labelledby="home-title">
+      <p class="kicker">A short climate story</p>
+      <h1 id="home-title">What causes warming, what changes, and who is most affected</h1>
+      <p class="lead">One readable page for people who have not heard specialist climate terms. Existing Ledger and Phone inquiry paths stay visible. This file does not run those tools.</p>
+      <div class="cta-row">
+        <a class="btn" href="#story">Open Climate Change &amp; Injustice</a>
+      </div>
+      <div class="paths">
+        <article class="stat paper" id="home-ledger">
+          <h2>Household Ledger</h2>
+          <p class="scope">Represented here as an existing path. This prototype does not run the calculator.</p>
+        </article>
+        <article class="stat paper" id="home-phone">
+          <h2>Phone inquiry</h2>
+          <p class="scope">Keep, repair, used, refurbished, and new remain legitimate. This prototype does not open the inquiry.</p>
+        </article>
+      </div>
+    </section>
+
+    <article class="view" id="story" aria-labelledby="story-title">
+      <p class="kicker">Climate Change &amp; Injustice</p>
+      <h1 id="story-title">Heat is building up, and the harm is uneven</h1>
+      <p class="lead">Greenhouse gases trap heat that would otherwise leave the Earth. That warming raises risks for people and other living things.</p>
+      <div class="jumps">
+        <a href="#climate-change">Climate Change</a>
+        <a href="#climate-injustice">Climate Injustice</a>
+      </div>
+
+      <section class="block" id="climate-change" aria-labelledby="cc-title">
+        <p class="kicker">Climate Change</p>
+        <h2 id="cc-title">From released gases to harm</h2>
+        <div class="seq" role="img" aria-label="Illustrated sequence: emissions, then warming, then harm to people and other species.">
+          <div class="step">
+            <svg viewBox="0 0 160 70" aria-hidden="true">
+              <rect x="22" y="36" width="26" height="18" rx="2" fill="#2d4a3c"/>
+              <rect x="54" y="26" width="20" height="28" rx="2" fill="#8c4a32"/>
+              <rect x="80" y="20" width="16" height="34" rx="2" fill="#2f4d66"/>
+              <path d="M30 36c0-9 7-15 7-15s7 6 7 15" fill="none" stroke="#6f6a61" stroke-width="2"/>
+              <circle cx="118" cy="24" r="7" fill="#b85c38"/>
+            </svg>
+            <h3>Emissions</h3>
+            <p class="scope">Human activity releases greenhouse gases.</p>
+          </div>
+          <div class="seq-arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <svg viewBox="0 0 160 70" aria-hidden="true">
+              <circle cx="80" cy="36" r="16" fill="#f3e4d8" stroke="#b85c38" stroke-width="3"/>
+              <path d="M80 16v-7M80 63v-7M60 36h-7M107 36h-7" stroke="#b85c38" stroke-width="2"/>
+              <path d="M46 54c12-8 56-8 68 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            </svg>
+            <h3>Warming</h3>
+            <p class="scope">Trapped heat warms air, ocean, and land.</p>
+          </div>
+          <div class="seq-arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <svg viewBox="0 0 160 70" aria-hidden="true">
+              <circle cx="52" cy="30" r="8" fill="#2d4a3c"/>
+              <path d="M38 52c4-12 24-12 28 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+              <ellipse cx="108" cy="40" rx="22" ry="12" fill="#dfe8e2" stroke="#2d4a3c"/>
+              <path d="M96 40c6-8 18-8 24 0" fill="none" stroke="#2f4d66" stroke-width="2"/>
+            </svg>
+            <h3>Harm</h3>
+            <p class="scope">Risks rise for people and other species.</p>
+          </div>
+        </div>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">IPCC AR6 WGI Summary for Policymakers</a></p>
+
+        <div class="pair">
+          <article class="stat">
+            <h3>Carbon dioxide</h3>
+            <p class="scope">The main long-lived greenhouse gas from human activity. It builds up and keeps affecting climate for a very long time.</p>
+          </article>
+          <article class="stat">
+            <h3>Methane</h3>
+            <p class="scope">Traps more heat per kilogram while it is in the air, over both shorter and longer comparison periods. It is shorter-lived than carbon dioxide. That does not mean it is gone after about 12 years.</p>
+          </article>
+        </div>
+
+        <details>
+          <summary>How scientists compare these gases</summary>
+          <p>A common comparison is Global Warming Potential. GWP-20 looks at 20 years. GWP-100 looks at 100 years. The figures below are for a 1 kg pulse, relative to carbon dioxide. They are a comparison choice, not a physical constant. Methane’s reported perturbation lifetime is 11.8 ± 1.8 years. Carbon dioxide has several lifetimes and a long atmospheric residence, so it is not given a single matching GWP here.</p>
+          <div class="bars" role="img" aria-label="Methane comparison. Non-fossil methane GWP-20 79.7 plus or minus 25.8 and GWP-100 27.0 plus or minus 11. Fossil methane GWP-20 82.5 plus or minus 25.8 and GWP-100 29.8 plus or minus 11. Scale 0 to 110.">
+            <p class="scope" style="margin:0"><strong>Non-fossil methane</strong></p>
+            <div class="bar-row">
+              <div class="bar-label"><span>20-year comparison</span><span>79.7 ± 25.8</span></div>
+              <div class="track" aria-hidden="true"><span class="uncert" style="left:49%; width:46.91%"></span><span class="fill" style="width:72.45%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>100-year comparison</span><span>27.0 ± 11</span></div>
+              <div class="track" aria-hidden="true"><span class="uncert" style="left:14.55%; width:20%"></span><span class="fill" style="width:24.55%"></span></div>
+            </div>
+            <p class="scope" style="margin:0.35rem 0 0"><strong>Fossil methane</strong></p>
+            <div class="bar-row">
+              <div class="bar-label"><span>20-year comparison</span><span>82.5 ± 25.8</span></div>
+              <div class="track" aria-hidden="true"><span class="uncert alt" style="left:51.55%; width:46.91%"></span><span class="fill alt" style="width:75%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>100-year comparison</span><span>29.8 ± 11</span></div>
+              <div class="track" aria-hidden="true"><span class="uncert alt" style="left:17.09%; width:20%"></span><span class="fill alt" style="width:27.09%"></span></div>
+            </div>
+            <div class="scale-ends"><span>0</span><span>110</span></div>
+            <p class="scope">Scale 0 to 110. Solid bars are central values. Lighter bands are the reported uncertainty. Fossil methane figures are slightly higher because they include carbon dioxide from fossil-carbon oxidation.</p>
+          </div>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07.pdf" rel="noreferrer">IPCC AR6 WGI Chapter 7, Table 7.15</a></p>
+        </details>
+
+        <div class="pair">
+          <article class="stat">
+            <p class="num">1.47 °C</p>
+            <p class="scope">World Meteorological Organization: January–September 2026 global average temperature was 1.47 °C above the 1850–1900 average. This is an interim update for part of 2026, not a finished yearly report.</p>
+            <p class="src"><a href="https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" rel="noreferrer">WMO State of the Climate Update for COP31</a></p>
+            <details>
+              <summary>More on this temperature figure</summary>
+              <p>The accepted review recorded 1.47 °C ± 0.13 °C. The January–September figure may rise later in the year. It is not a statement that a long-term threshold has been crossed. The WMO full-report PDF was not independently read in the earlier appraisal.</p>
+              <p><a href="https://public.wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" rel="noreferrer">WMO 9 November 2026 press release</a></p>
+            </details>
+          </article>
+          <article class="stat">
+            <p class="num">About 710,000</p>
+            <p class="scope">Estimated heat-related deaths worldwide in 2023. About 71.5% of that modelled total is attributed to human-caused climate change. This is a model estimate, not a list of named people.</p>
+            <p class="src"><a href="https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality" rel="noreferrer">Lancet Countdown 2026 heat-mortality indicator</a></p>
+            <details>
+              <summary>More on this estimate</summary>
+              <p>Publisher approximate headline only. The year is 2023. The method holds exposure-response constant and does not capture adaptation. This candidate display is not adopted app copy.</p>
+            </details>
+          </article>
+        </div>
+
+        <details>
+          <summary>An earlier dated warming figure</summary>
+          <p>IPCC AR6: global surface temperature in 2011–2020 was 1.09 [0.95 to 1.20] °C higher than 1850–1900. That is not a 2026 observation and is not mixed with the 1.47 °C figure.</p>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">IPCC AR6 WGI Summary for Policymakers</a></p>
+        </details>
+        <details>
+          <summary>Official monitors, opened only if you choose</summary>
+          <p>These links do not load unless clicked. None of them is a death counter.</p>
+          <ul class="plain">
+            <li><a href="https://gml.noaa.gov/ccgg/trends/" rel="noreferrer">NOAA GML CO₂ trends</a> — measured concentration, not emissions by themselves.</li>
+            <li><a href="https://pulse.climate.copernicus.eu/" rel="noreferrer">Copernicus Climate Pulse</a> — near-real-time reanalysis temperatures.</li>
+            <li><a href="https://www.climatecentral.org/climate-shift-index" rel="noreferrer">Climate Central Climate Shift Index</a> — change in likelihood of daily temperatures.</li>
+            <li><a href="https://coralreefwatch.noaa.gov/product/5km/index.php" rel="noreferrer">NOAA Coral Reef Watch daily 5 km</a> — current heat-stress products, not a death count.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="block" id="climate-injustice" aria-labelledby="ci-title">
+        <p class="kicker">Climate Injustice</p>
+        <h2 id="ci-title">Who contributes, and who is more exposed</h2>
+        <p class="lead">Household contributions are uneven, and so are vulnerability and the ability to adapt. These figures are dated and sourced. They do not rank a visitor or name a victim.</p>
+
+        <article class="stat" style="margin-top:0.7rem">
+          <h3>Household shares of consumption emissions</h3>
+          <p class="scope">Households ranked by emissions per person. Shares are of global household greenhouse-gas emissions from consumption, not the whole world economy.</p>
+          <div class="share">
+            <div class="bar-row">
+              <div class="bar-label"><span>Highest 10%</span><span>34–45%</span></div>
+              <div class="track" aria-hidden="true"><span class="range" style="left:34%; width:11%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Middle 40%</span><span>40–53%</span></div>
+              <div class="track" aria-hidden="true"><span class="range" style="left:40%; width:13%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Bottom 50%</span><span>13–15%</span></div>
+              <div class="track" aria-hidden="true"><span class="range" style="left:13%; width:2%"></span></div>
+            </div>
+            <div class="scale-ends"><span>0%</span><span>100%</span></div>
+          </div>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGIII Summary for Policymakers</a></p>
+        </article>
+
+        <div class="pair">
+          <article class="stat">
+            <p class="num">3.3–3.6 billion</p>
+            <p class="scope">People living in contexts highly vulnerable to climate change. This is not a count of people already harmed.</p>
+            <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGII Summary for Policymakers</a></p>
+          </article>
+          <article class="stat">
+            <p class="num">15×</p>
+            <p class="scope">From 2010 to 2020, deaths from floods, droughts and storms were 15 times higher in highly vulnerable regions than in regions with very low vulnerability.</p>
+            <p class="src"><a href="https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf" rel="noreferrer">IPCC AR6 Synthesis Report Summary for Policymakers</a></p>
+          </article>
+        </div>
+
+        <article class="stat" style="margin-top:0.55rem">
+          <p class="num">573 billion</p>
+          <p class="scope">Modelled potential work hours lost to heat worldwide in 2025. These are potential hours, not observed lost wages. This is not an India figure.</p>
+          <p class="src"><a href="https://2026.data.lancetcountdown.org/data-explorer/1.1.3-change-in-labour-capacity" rel="noreferrer">Lancet Countdown 2026 labour-capacity indicator</a></p>
+        </article>
+
+        <article class="stat paper" style="margin-top:0.55rem">
+          <h3>Adapting is harder in some places</h3>
+          <p class="scope">Adaptation progress is uneven. Some limits can be eased by money, institutions, and policy. Some ecosystems have already reached hard limits. This is not a country ranking.</p>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGII Summary for Policymakers</a></p>
+        </article>
+
+        <div class="eco">
+          <h3>Other species</h3>
+          <p class="scope">Two dated findings, kept distinct from human figures.</p>
+          <svg viewBox="0 0 340 168" role="img" aria-label="47 percent of 976 surveyed species showed climate-related local population loss. 84.4 percent of world coral-reef area experienced bleaching-level heat stress from January 2023 to September 2025. Heat-stress area is not observed bleaching or death. Local loss is not global extinction.">
+            <ellipse cx="48" cy="42" rx="26" ry="16" fill="#dfe8e2" stroke="#2d4a3c"/>
+            <path d="M36 42c6-9 18-9 24 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            <circle cx="40" cy="40" r="3" fill="#2f4d66"/>
+            <circle cx="56" cy="38" r="3" fill="#8c4a32"/>
+            <text x="86" y="36" fill="#161410" font-size="13">47% of 976 surveyed species</text>
+            <text x="86" y="54" fill="#6f6a61" font-size="11">local population loss, not global extinction</text>
+            <path d="M26 108c10-16 22-16 32 0c10-16 22-16 32 0" fill="none" stroke="#2f4d66" stroke-width="3"/>
+            <path d="M34 120h48" stroke="#b85c38" stroke-width="3"/>
+            <text x="86" y="108" fill="#161410" font-size="13">84.4% of world reef area</text>
+            <text x="86" y="126" fill="#6f6a61" font-size="11">bleaching-level heat stress, Jan 2023–Sep 2025</text>
+            <text x="86" y="144" fill="#6f6a61" font-size="11">heat stress is not observed bleaching or death</text>
+          </svg>
+          <p class="src"><a href="https://doi.org/10.1371/journal.pbio.2001104" rel="noreferrer">Wiens 2016, PLOS Biology</a> · <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php" rel="noreferrer">NOAA Coral Reef Watch fourth-event status</a></p>
+        </div>
+      </section>
+
+      <div class="psi-box">
+        <p class="kicker">Draft reflection</p>
+        <p>What, if anything, from this story do you want to keep thinking about?</p>
+        <p class="scope">Optional. Not scored, and not a purchase conclusion.</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn ghost" href="#home">Back to home</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    Offline review candidate. Figures stay educational candidates with their sources. Not a live climate service.
+  </footer>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll("nav a[data-view]");
+      function current() {
+        var hash = (location.hash || "#home").slice(1);
+        var view = "home";
+        if (hash === "story" || hash === "climate-change" || hash === "climate-injustice") view = "story";
+        links.forEach(function (link) {
+          if (link.getAttribute("data-view") === view) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("hashchange", current);
+      current();
+    })();
+  </script>
+</body>
+</html>
