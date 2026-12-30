@@ -7,7 +7,7 @@
 - Starting main SHA: `dfb31c310d54c4ff558d3442e31d8b3ded88a815`
 - Branch: `cursor/hq-cursor-2026-12-30-005-climate-everyday-story`
 - VALIDATED_IMPLEMENTATION_HEAD: `b93c4afedfbabb6bd44dbbd4efa5e0f54f4c2257`
-- EVIDENCE_RETURN_HEAD: recorded after this evidence commit
+- EVIDENCE_RETURN_HEAD: 
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
