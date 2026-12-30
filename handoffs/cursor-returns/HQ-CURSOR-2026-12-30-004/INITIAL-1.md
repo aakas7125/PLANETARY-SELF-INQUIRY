@@ -7,7 +7,8 @@
 - Starting main SHA: `044bb90ad6e398dad0b96928b4d86243bcc37cfe`
 - Branch: `cursor/hq-cursor-2026-12-30-004-climate-simplified-offline`
 - VALIDATED_IMPLEMENTATION_HEAD: `4f4b82011756b3af184c06b84d6986e1ea1cd669`
-- EVIDENCE_RETURN_HEAD: recorded on the cycle lease after this evidence-only commit
+- EVIDENCE_RETURN_HEAD: `f1ba273540d6ab9a8937757524c6b0b0766c5f64`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
