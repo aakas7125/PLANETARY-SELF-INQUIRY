@@ -8,7 +8,8 @@
 - Prior reviewed head: `85d1683011bb56352ce19d951eac97130e02e6f7`
 - Branch: `cursor/hq-cursor-2026-12-30-009-directional-home-preview`
 - VALIDATED_IMPLEMENTATION_HEAD: `3eed6e67ea0a4206fefd104ae894e5427418ccac`
-- EVIDENCE_RETURN_HEAD: pending metadata commit
+- EVIDENCE_RETURN_HEAD: `6e7d2b32182f7b9ddbe11d61a46b10b26d047c74`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
