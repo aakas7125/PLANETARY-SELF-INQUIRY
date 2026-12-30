@@ -8,7 +8,8 @@
 - Prior reviewed head: `8fd70c6d3aaf3dc3da0a05ca62d8df284c3cb69f`
 - Branch: `cursor/hq-cursor-2026-12-30-003-climate-primary-pages-offline`
 - VALIDATED_IMPLEMENTATION_HEAD: `a36e5523fdf4da3244532592b7c73482a6b98c68`
-- EVIDENCE_RETURN_HEAD: recorded after this evidence-only commit
+- EVIDENCE_RETURN_HEAD: `9a62d92b6d6c12554692cb6d2b8ce9c2f4016565`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
