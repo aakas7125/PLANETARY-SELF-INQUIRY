@@ -1,0 +1,7 @@
+STATE: CURSOR_WORKING
+TASK_ID: HQ-CURSOR-2026-12-30-007
+ISSUE: 282
+CYCLE: INITIAL-1
+STARTING_MAIN: af2aa8070301f767eb3d9cec03dafaec932b2edf
+BRANCH: cursor/hq-cursor-2026-12-30-007-climate-income-clarity
+Self-merge: NO
