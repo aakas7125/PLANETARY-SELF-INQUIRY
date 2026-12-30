@@ -7,7 +7,7 @@
 - Starting main SHA: `6d6a2060a0d1874b13f4737205159887413ee40b`
 - Branch: `cursor/hq-cursor-2026-12-30-003-climate-primary-pages-offline`
 - VALIDATED_IMPLEMENTATION_HEAD: `0d93fce817dd553b5631054e24a24ab6bee59967`
-- EVIDENCE_RETURN_HEAD: `505fc67ec076586de6de70ddf61359bb2c41b6c0`
+- EVIDENCE_RETURN_HEAD: `b5f8436c7bf5a465b5123a7d6950c0f4227cc2e0`
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
@@ -87,7 +87,9 @@ Full-page PNGs from the validated implementation. 1280 captures are 1265 px wide
 
 ## Routine CI
 
-Issue notes routine CI may not run because of path filters. Status to be recorded after push: PENDING or no run.
+Hosted check runs on validated implementation head `0d93fce817dd553b5631054e24a24ab6bee59967` and evidence head `b5f8436c7bf5a465b5123a7d6950c0f4227cc2e0`: none. Workflow runs for those SHAs: none. This matches the Issue note that routine app CI may not run because of path filters. ROUTINE_CI: NOT_APPLICABLE.
+
+PR #275 remained draft. The second `open_git_pr` call did not update the PR body; the body still says CURSOR_WORKING. This return artifact is the completed evidence.
 
 Self-merge: NO
 Executor result: VERIFIED_FOR_HQ_REVIEW
