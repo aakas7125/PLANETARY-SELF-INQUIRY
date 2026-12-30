@@ -7,7 +7,7 @@
 - Starting main SHA: `6d6a2060a0d1874b13f4737205159887413ee40b`
 - Branch: `cursor/hq-cursor-2026-12-30-003-climate-primary-pages-offline`
 - VALIDATED_IMPLEMENTATION_HEAD: `0d93fce817dd553b5631054e24a24ab6bee59967`
-- EVIDENCE_RETURN_HEAD: `78385f8e54050ac7fc3d6388ddab0f6ef7c07bb9`
+- EVIDENCE_RETURN_HEAD: `a8824a42daa257cc9facd09f814e37d4600ffb35`
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
