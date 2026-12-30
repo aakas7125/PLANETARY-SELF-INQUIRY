@@ -127,20 +127,20 @@ function StageCard({
   return (
     <details className="group h-full min-w-0 rounded-2xl bg-paper shadow-[0_0_0_1px_rgba(22,20,16,0.08)] open:shadow-[0_0_0_2px_rgba(45,74,60,0.55)]">
       <summary
-        className={`${summaryClass} flex scroll-mt-32 list-none flex-col gap-3 p-3 [&::-webkit-details-marker]:hidden`}
+        className={`${summaryClass} flex scroll-mt-32 list-none flex-col gap-2 p-3 [&::-webkit-details-marker]:hidden`}
       >
         <span
           className={
             compact
-              ? "flex min-w-0 flex-col gap-2"
-              : "flex min-w-0 flex-col gap-2 min-[390px]:flex-row min-[390px]:items-start min-[390px]:gap-3"
+              ? "flex min-w-0 flex-row items-center gap-2 min-[390px]:flex-col min-[390px]:items-stretch"
+              : "flex min-w-0 flex-row items-center gap-2 min-[390px]:items-start min-[390px]:gap-3"
           }
         >
           <span
             className={
               compact
-                ? "block w-full overflow-hidden rounded-xl"
-                : "block w-full overflow-hidden rounded-xl min-[390px]:w-36 min-[390px]:shrink-0"
+                ? "block w-[4.75rem] shrink-0 overflow-hidden rounded-xl min-[390px]:w-full"
+                : "block w-[4.75rem] shrink-0 overflow-hidden rounded-xl min-[390px]:w-36 min-[390px]:shrink-0"
             }
           >
             <StageIllustration id={stage.id} />
@@ -223,40 +223,65 @@ export function SmartphoneLifecycleGuide({ headingId }: { headingId?: string } =
         </details>
       </article>
 
-      <p className="mt-5 break-words font-display text-lg text-foreground">{guide.production.heading}</p>
-      <ol
+      <div
         aria-label="Lifecycle stages"
         aria-describedby={productionHeadingId}
-        className="mt-3 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2"
+        className="mt-3 min-w-0 space-y-3"
       >
-        {guide.stages.map((stage, index) => {
-          const preview = collapsedRecordLines(stage);
-          const productionStage = PRODUCTION_STAGE_IDS.has(stage.id);
-          const laterPathway = index >= 5;
-          return (
-            <li
-              key={stage.id}
-              className={[
-                "min-w-0",
-                productionStage ? "min-[390px]:col-span-1" : "min-[390px]:col-span-2",
-                preview.length > 0 ? "min-[390px]:col-span-2" : "",
-                "min-[390px]:[&:has(details[open])]:col-span-2",
-                productionStage
-                  ? "rounded-2xl bg-accent/45 p-1.5 shadow-[inset_0_0_0_1px_rgba(45,74,60,0.18)]"
-                  : "",
-                laterPathway ? "rounded-2xl border border-dashed border-pine/35 p-1.5" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              data-lifecycle-group={
-                productionStage ? "shared-production" : laterPathway ? "possible-later-pathway" : "distribution"
-              }
-            >
-              <StageCard stage={stage} index={index} compact={productionStage} />
-            </li>
-          );
-        })}
-      </ol>
+        <section
+          aria-labelledby={productionHeadingId}
+          data-lifecycle-group="shared-production"
+          className="min-w-0 rounded-2xl bg-accent/45 p-2 shadow-[inset_0_0_0_1px_rgba(45,74,60,0.18)]"
+        >
+          <p className="break-words px-1 pb-2 font-display text-lg text-foreground">{guide.production.heading}</p>
+          <ol className="grid list-none grid-cols-1 gap-2 p-0 min-[390px]:grid-cols-2">
+            {guide.stages.map((stage, index) => {
+              if (!PRODUCTION_STAGE_IDS.has(stage.id)) return null;
+              return (
+                <li
+                  key={stage.id}
+                  className="min-w-0 min-[390px]:[&:has(details[open])]:col-span-2"
+                  data-lifecycle-group="shared-production"
+                >
+                  <StageCard stage={stage} index={index} compact />
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <ol className="grid list-none grid-cols-1 gap-3 p-0" start={5}>
+          {guide.stages.map((stage, index) => {
+            if (stage.id !== "distribution-transport") return null;
+            return (
+              <li key={stage.id} className="min-w-0" data-lifecycle-group="distribution">
+                <StageCard stage={stage} index={index} compact={false} />
+              </li>
+            );
+          })}
+        </ol>
+
+        <section
+          data-lifecycle-group="possible-later-pathway"
+          className="min-w-0 rounded-2xl border border-dashed border-pine/35 p-2"
+        >
+          <p className="break-words px-1 pb-2 font-display text-lg text-foreground">Possible later pathways</p>
+          <ol className="grid list-none grid-cols-1 gap-2 p-0" start={6}>
+            {guide.stages.map((stage, index) => {
+              if (index < 5) return null;
+              return (
+                <li
+                  key={stage.id}
+                  className="min-w-0 rounded-2xl border border-dashed border-pine/35 p-1.5"
+                  data-lifecycle-group="possible-later-pathway"
+                >
+                  <StageCard stage={stage} index={index} compact={false} />
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </div>
     </section>
   );
 }

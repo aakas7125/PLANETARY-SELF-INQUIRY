@@ -34,6 +34,10 @@ describe("smartphone lifecycle visual presentation", () => {
     assert.match(componentSource, /headingId/);
     assert.match(componentSource, /shared-production/);
     assert.match(componentSource, /possible-later-pathway/);
+    assert.match(componentSource, /Possible later pathways/);
+    assert.match(componentSource, /aria-labelledby=\{productionHeadingId\}/);
+    assert.match(componentSource, /flex-row items-center gap-2/);
+    assert.match(componentSource, /w-\[4\.75rem\]/);
     assert.match(componentSource, /DocumentedShareVisual/);
     assert.match(illustrationSource, /title="raw-materials"/);
     assert.match(illustrationSource, /title="refining-processing"/);
