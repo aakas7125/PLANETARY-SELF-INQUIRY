@@ -35,6 +35,7 @@ body {
   position: absolute;
   inset: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   background: var(--color-background);
   -webkit-overflow-scrolling: touch;
 }

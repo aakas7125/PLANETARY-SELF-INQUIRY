@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useState } from "react";
+import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -88,10 +88,71 @@ function directionFor(from: ViewId, to: ViewId): Anim {
   }
   if (from === "ledger" && to === "dependencies") return "down";
   if (from === "dependencies" && to === "framework") return "down";
+  if (from === "framework" && to === "close") return "down";
+  if (from === "close" && to === "framework") return "up";
   if (from === "framework" && to === "dependencies") return "up";
   if (from === "dependencies" && to === "ledger") return "up";
   if (from === "climate") return "left";
   return "down";
+}
+
+const EDGE_SLACK = 3;
+const WHEEL_THRESHOLD = 90;
+const TOUCH_THRESHOLD = 72;
+const AXIS_DOMINANCE = 1.2;
+const NAV_LOCK_MS = 520;
+
+type EdgeDir = "down" | "up" | "right" | "left";
+
+const EDGE_DEST: Record<ViewId, Partial<Record<EdgeDir, ViewId>>> = {
+  home: { down: "ledger", right: "climate" },
+  ledger: { down: "dependencies", up: "home" },
+  climate: { left: "home" },
+  dependencies: { down: "framework", up: "ledger" },
+  framework: { down: "close", up: "dependencies" },
+  papers: {},
+  phone: {},
+  journey: {},
+  principles: {},
+  close: { up: "framework" },
+};
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function activePanel(view: ViewId) {
+  return document.querySelector<HTMLElement>(`.panel[data-view="${view}"]`);
+}
+
+function atTop(panel: HTMLElement) {
+  return panel.scrollTop <= EDGE_SLACK;
+}
+
+function atBottom(panel: HTMLElement) {
+  return panel.scrollTop + panel.clientHeight >= panel.scrollHeight - EDGE_SLACK;
+}
+
+function wheelPixels(event: WheelEvent) {
+  const factor = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+  return { x: event.deltaX * factor, y: event.deltaY * factor };
+}
+
+function isSliderTarget(target: EventTarget | null) {
+  const el = target instanceof Element ? target : null;
+  if (!el) return false;
+  return Boolean(el.closest("[role='slider']"));
+}
+
+function isEditableTarget(target: EventTarget | null) {
+  const el = target instanceof Element ? target : null;
+  if (!el) return false;
+  return Boolean(el.closest("input, textarea, select, [contenteditable='true']"));
+}
+
+function focusedControlExempt() {
+  const active = document.activeElement;
+  return isSliderTarget(active) || isEditableTarget(active);
 }
 
 function PreviewNav({ view }: { view: ViewId }) {
@@ -207,15 +268,23 @@ function App() {
   const initial = viewFromHash(location.hash);
   const [view, setView] = useState<ViewId>(initial.view);
   const [anim, setAnim] = useState<Anim>("none");
+  const viewRef = useRef<ViewId>(initial.view);
+  const animTimer = useRef<number>(0);
+  const navLockUntil = useRef(0);
+  const goToRef = useRef<(next: ViewId) => void>(() => {});
 
-  const applyHash = (hash: string, fromPop: boolean, moveFocus = true) => {
+  const applyHash = (hash: string, animate: boolean, moveFocus = true) => {
     const next = viewFromHash(hash);
+    const reduce = prefersReducedMotion();
+    const shouldAnimate = animate && !reduce;
     setView((current) => {
-      const dir = directionFor(current, next.view);
+      const dir = shouldAnimate ? directionFor(current, next.view) : "none";
       setAnim(dir);
+      viewRef.current = next.view;
       return next.view;
     });
-    window.setTimeout(() => {
+    window.clearTimeout(animTimer.current);
+    animTimer.current = window.setTimeout(() => {
       const panel = document.querySelector<HTMLElement>(`.panel[data-view="${next.view}"]`);
       if (next.scrollId) {
         document.getElementById(next.scrollId)?.scrollIntoView({ block: "start" });
@@ -227,8 +296,19 @@ function App() {
         focus?.focus({ preventScroll: true });
       }
       setAnim("none");
-    }, fromPop ? 0 : 300);
+    }, shouldAnimate ? 300 : 0);
   };
+
+  const goTo = (next: ViewId) => {
+    const hash = VIEW_HASH[next];
+    navLockUntil.current = Date.now() + NAV_LOCK_MS;
+    if ((location.hash || "#home") === hash) {
+      applyHash(hash, true);
+      return;
+    }
+    location.hash = hash;
+  };
+  goToRef.current = goTo;
 
   useEffect(() => {
     const onHash = () => applyHash(location.hash || "#home", true);
@@ -254,10 +334,163 @@ function App() {
     window.addEventListener("hashchange", onHash);
     document.addEventListener("click", onClick);
     if (!location.hash) history.replaceState(null, "", "#home");
-    applyHash(location.hash || "#home", true, false);
+    applyHash(location.hash || "#home", false, false);
     return () => {
       window.removeEventListener("hashchange", onHash);
       document.removeEventListener("click", onClick);
+      window.clearTimeout(animTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
+
+  useEffect(() => {
+    let wheelX = 0;
+    let wheelY = 0;
+    let wheelReset = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTop = false;
+    let touchStartBottom = false;
+    let touchTracking = false;
+    let pointerOnControl = false;
+
+    const locked = () => Date.now() < navLockUntil.current;
+
+    const resetWheel = () => {
+      wheelX = 0;
+      wheelY = 0;
+    };
+
+    const tryNavigate = (dir: EdgeDir) => {
+      if (locked()) return false;
+      const current = viewRef.current;
+      const dest = EDGE_DEST[current][dir];
+      if (!dest) return false;
+      goToRef.current(dest);
+      resetWheel();
+      return true;
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (locked() || pointerOnControl || focusedControlExempt()) {
+        resetWheel();
+        return;
+      }
+      const current = viewRef.current;
+      const panel = activePanel(current);
+      if (!panel) return;
+      const { x, y } = wheelPixels(event);
+      window.clearTimeout(wheelReset);
+      wheelReset = window.setTimeout(resetWheel, 180);
+
+      if (Math.abs(x) > Math.abs(y) * AXIS_DOMINANCE) {
+        if (x > 0 && EDGE_DEST[current].right) {
+          event.preventDefault();
+          wheelX += x;
+          wheelY = 0;
+          if (wheelX >= WHEEL_THRESHOLD) tryNavigate("right");
+        } else if (x < 0 && EDGE_DEST[current].left) {
+          event.preventDefault();
+          wheelX += x;
+          wheelY = 0;
+          if (wheelX <= -WHEEL_THRESHOLD) tryNavigate("left");
+        } else {
+          resetWheel();
+        }
+        return;
+      }
+
+      if (y > 0 && atBottom(panel) && EDGE_DEST[current].down) {
+        event.preventDefault();
+        wheelY += y;
+        wheelX = 0;
+        if (wheelY >= WHEEL_THRESHOLD) tryNavigate("down");
+        return;
+      }
+      if (y < 0 && atTop(panel) && EDGE_DEST[current].up) {
+        event.preventDefault();
+        wheelY += y;
+        wheelX = 0;
+        if (wheelY <= -WHEEL_THRESHOLD) tryNavigate("up");
+        return;
+      }
+      resetWheel();
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      pointerOnControl = isSliderTarget(event.target);
+    };
+    const onPointerUp = () => {
+      pointerOnControl = false;
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (
+        event.touches.length !== 1 ||
+        isSliderTarget(event.target) ||
+        focusedControlExempt()
+      ) {
+        touchTracking = false;
+        return;
+      }
+      const current = viewRef.current;
+      const panel = activePanel(current);
+      if (!panel) {
+        touchTracking = false;
+        return;
+      }
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchStartTop = atTop(panel);
+      touchStartBottom = atBottom(panel);
+      touchTracking = true;
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (!touchTracking || locked() || pointerOnControl) {
+        touchTracking = false;
+        return;
+      }
+      touchTracking = false;
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      const current = viewRef.current;
+      const panel = activePanel(current);
+      if (!panel) return;
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) * AXIS_DOMINANCE) {
+        if (dx <= -TOUCH_THRESHOLD && EDGE_DEST[current].right) tryNavigate("right");
+        else if (dx >= TOUCH_THRESHOLD && EDGE_DEST[current].left) tryNavigate("left");
+        return;
+      }
+      if (dy <= -TOUCH_THRESHOLD && touchStartBottom && atBottom(panel) && EDGE_DEST[current].down) {
+        tryNavigate("down");
+        return;
+      }
+      if (dy >= TOUCH_THRESHOLD && touchStartTop && atTop(panel) && EDGE_DEST[current].up) {
+        tryNavigate("up");
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.clearTimeout(wheelReset);
     };
   }, []);
 
