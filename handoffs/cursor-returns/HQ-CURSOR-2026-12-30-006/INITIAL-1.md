@@ -7,7 +7,8 @@
 - Starting main SHA: `f7e9255659921c0779e0229e6775560ed3dc535d`
 - Branch: `cursor/hq-cursor-2026-12-30-006-climate-injustice-visual-story`
 - VALIDATED_IMPLEMENTATION_HEAD: `20a0cb4bc4cd0e89a71c2f4fc4d7960a6457958e`
-- EVIDENCE_RETURN_HEAD: recorded after this evidence commit
+- EVIDENCE_RETURN_HEAD: `3411d679287d2414524db432a39c06341c4f7ebc`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
