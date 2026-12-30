@@ -206,14 +206,51 @@
       overflow: hidden;
       position: relative;
     }
-    .fill { height: 100%; background: var(--pine); border-radius: 999px; }
+    .fill {
+      display: block;
+      height: 100%;
+      background: var(--pine);
+      border-radius: 999px;
+      position: relative;
+      z-index: 1;
+    }
     .fill.alt { background: var(--heat); }
+    .uncert {
+      display: block;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: color-mix(in srgb, var(--pine) 32%, white);
+      border-radius: 999px;
+    }
+    .uncert.alt { background: color-mix(in srgb, var(--heat) 32%, white); }
     .range {
+      display: block;
       position: absolute;
       top: 0;
       height: 100%;
       background: color-mix(in srgb, var(--pine) 55%, white);
     }
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .src {
+      margin: 0.45rem 0 0;
+      font-size: 0.82rem;
+    }
+    .pair {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 720px) {
+      .pair { grid-template-columns: 1fr 1fr; }
+    }
+    .pair svg { width: 100%; height: auto; display: block; margin: 0.45rem 0 0.35rem; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
     .btn {
       display: inline-flex;
@@ -365,6 +402,7 @@
             <p class="scope">Climate change increases risks to people and ecosystems.</p>
           </div>
         </div>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">IPCC AR6 WGI Summary for Policymakers</a></p>
         <details>
           <summary>Source details</summary>
           <p>IPCC AR6 WGI SPM A.1: human influence has warmed the atmosphere, ocean and land. PSI accepted climate pathway: manufacturing-related greenhouse-gas emissions contribute incrementally to climate change; climate change increases risks. No individual victim or ecosystem attribution.</p>
@@ -374,31 +412,33 @@
       <article class="card" style="margin-top:0.85rem">
         <span class="tag science">IPCC AR6 WGI Table 7.15</span>
         <h2>Carbon dioxide and methane do not share one time scale</h2>
-        <p class="scope">GWP is a metric choice for a 1 kg pulse relative to CO₂. The IPCC does not recommend one emissions metric as the only valid comparison. Methane perturbation lifetime: 11.8 ± 1.8 years. CO₂ has multiple lifetimes and a long atmospheric residence.</p>
-        <div class="bars" role="img" aria-label="Methane GWP comparison. Non-fossil methane GWP-20 79.7 plus or minus 25.8 and GWP-100 27.0 plus or minus 11. Fossil methane GWP-20 82.5 plus or minus 25.8 and GWP-100 29.8 plus or minus 11. Scale 0 to 108.">
+        <p class="scope">GWP-20 compares warming over 20 years with the same mass of carbon dioxide. GWP-100 uses 100 years. Methane’s shorter warming effect is larger on the 20-year scale. These figures are for a 1 kg pulse. Methane stays in the air for about 11.8 ± 1.8 years. Carbon dioxide has several lifetimes and a long atmospheric residence.</p>
+        <div class="bars" role="img" aria-label="Methane GWP comparison. Non-fossil methane GWP-20 79.7 plus or minus 25.8 and GWP-100 27.0 plus or minus 11. Fossil methane GWP-20 82.5 plus or minus 25.8 and GWP-100 29.8 plus or minus 11. Scale 0 to 110. Solid bars are central values; lighter bands are the reported uncertainty.">
           <p class="scope" style="margin:0"><strong>Non-fossil methane</strong></p>
           <div class="bar-row">
-            <div class="bar-label"><span>GWP-20</span><span>79.7 ± 25.8</span></div>
-            <div class="track" aria-hidden="true"><span class="fill" style="width:73.8%"></span></div>
+            <div class="bar-label"><span>GWP-20 · 20-year horizon</span><span>79.7 ± 25.8</span></div>
+            <div class="track" aria-hidden="true"><span class="uncert" style="left:49%; width:46.91%"></span><span class="fill" style="width:72.45%"></span></div>
           </div>
           <div class="bar-row">
-            <div class="bar-label"><span>GWP-100</span><span>27.0 ± 11</span></div>
-            <div class="track" aria-hidden="true"><span class="fill" style="width:25%"></span></div>
+            <div class="bar-label"><span>GWP-100 · 100-year horizon</span><span>27.0 ± 11</span></div>
+            <div class="track" aria-hidden="true"><span class="uncert" style="left:14.55%; width:20%"></span><span class="fill" style="width:24.55%"></span></div>
           </div>
           <p class="scope" style="margin:0.4rem 0 0"><strong>Fossil methane</strong></p>
           <div class="bar-row">
-            <div class="bar-label"><span>GWP-20</span><span>82.5 ± 25.8</span></div>
-            <div class="track" aria-hidden="true"><span class="fill alt" style="width:76.4%"></span></div>
+            <div class="bar-label"><span>GWP-20 · 20-year horizon</span><span>82.5 ± 25.8</span></div>
+            <div class="track" aria-hidden="true"><span class="uncert alt" style="left:51.55%; width:46.91%"></span><span class="fill alt" style="width:75%"></span></div>
           </div>
           <div class="bar-row">
-            <div class="bar-label"><span>GWP-100</span><span>29.8 ± 11</span></div>
-            <div class="track" aria-hidden="true"><span class="fill alt" style="width:27.6%"></span></div>
+            <div class="bar-label"><span>GWP-100 · 100-year horizon</span><span>29.8 ± 11</span></div>
+            <div class="track" aria-hidden="true"><span class="uncert alt" style="left:17.09%; width:20%"></span><span class="fill alt" style="width:27.09%"></span></div>
           </div>
-          <p class="scope">Scale 0 to 108, covering the reported central values and upper uncertainty. Fossil methane metrics are slightly higher because they include CO₂ from fossil-carbon oxidation.</p>
+          <div class="scale-ends"><span>0</span><span>110</span></div>
+          <p class="scope">Scale 0 to 110, covering the upper uncertainty bound of 108.3. Solid bars are central values. Lighter bands are the reported uncertainty. Fossil methane metrics are slightly higher because they include CO₂ from fossil-carbon oxidation.</p>
         </div>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07.pdf" rel="noreferrer">IPCC AR6 WGI Chapter 7</a></p>
         <details>
           <summary>Source details</summary>
-          <p>IPCC AR6 WGI Chapter 7 Table 7.15. Non-fossil methane: GWP-20 79.7 ± 25.8, GWP-100 27.0 ± 11. Fossil methane: GWP-20 82.5 ± 25.8, GWP-100 29.8 ± 11. Horizon labels stay attached to each bar. CO₂ is not given a single GWP in this comparison because its climate effect is treated through cumulative and long-lived accounting, not as a short-lived twin of methane.</p>
+          <p>IPCC AR6 WGI Chapter 7 Table 7.15. Non-fossil methane: GWP-20 79.7 ± 25.8, GWP-100 27.0 ± 11. Fossil methane: GWP-20 82.5 ± 25.8, GWP-100 29.8 ± 11. GWP is a metric choice, not a physical constant. The IPCC does not recommend one emissions metric as the only valid comparison. Horizon labels stay attached to each bar. CO₂ is not given a single GWP in this comparison because its climate effect is treated through cumulative and long-lived accounting, not as a short-lived twin of methane.</p>
         </details>
       </article>
 
@@ -407,15 +447,18 @@
           <span class="tag candidate">Interim observation</span>
           <p class="num">1.47 °C ± 0.13 °C</p>
           <p class="scope">WMO: January–September 2026 global average surface temperature above the 1850–1900 pre-industrial average. Interim update, not a completed annual report, and not a statement that a long-term threshold has been crossed.</p>
+          <p class="src"><a href="https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" rel="noreferrer">WMO State of the Climate Update for COP31</a></p>
           <details>
             <summary>Source details</summary>
             <p>WMO State of the Climate Update for COP31, 9 November 2026 landing page and press release. Full-report PDF was not independently read in the accepted appraisal. HQ review recorded the ±0.13 °C interval. 2026 is expected to be one of the four warmest years on record; the January–September figure may rise later in the year.</p>
+            <p><a href="https://public.wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" rel="noreferrer">WMO 9 November 2026 press release</a></p>
           </details>
         </article>
         <article class="card">
           <span class="tag science">Dated AR6 context</span>
           <p class="num">1.09 °C</p>
           <p class="scope">IPCC AR6: global surface temperature in 2011–2020 was 1.09 [0.95 to 1.20] °C higher than 1850–1900. This is not a 2026 observation and is not mixed with the WMO interim figure.</p>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">IPCC AR6 WGI Summary for Policymakers</a></p>
         </article>
       </div>
 
@@ -451,21 +494,23 @@
       <article class="card" style="margin-top:1rem">
         <span class="tag science">IPCC AR6 WGIII B.3.4</span>
         <h2>Household consumption shares are uneven</h2>
-        <p class="scope">Global consumption-based household greenhouse-gas emissions. Household consumption is not the whole global economy.</p>
+        <p class="scope">Households ranked by per-person emissions. Shares are of global consumption-based household greenhouse-gas emissions, not the whole global economy.</p>
         <div class="bars">
           <div class="bar-row">
-            <div class="bar-label"><span>Highest 10% of households</span><span>34–45%</span></div>
+            <div class="bar-label"><span>Highest 10% of households, ranked by per-person emissions</span><span>34–45%</span></div>
             <div class="track" aria-hidden="true"><span class="range" style="left:34%; width:11%"></span></div>
           </div>
           <div class="bar-row">
-            <div class="bar-label"><span>Middle 40%</span><span>40–53%</span></div>
+            <div class="bar-label"><span>Middle 40%, ranked by per-person emissions</span><span>40–53%</span></div>
             <div class="track" aria-hidden="true"><span class="range" style="left:40%; width:13%"></span></div>
           </div>
           <div class="bar-row">
-            <div class="bar-label"><span>Bottom 50%</span><span>13–15%</span></div>
+            <div class="bar-label"><span>Bottom 50%, ranked by per-person emissions</span><span>13–15%</span></div>
             <div class="track" aria-hidden="true"><span class="range" style="left:13%; width:2%"></span></div>
           </div>
+          <div class="scale-ends"><span>0%</span><span>100%</span></div>
         </div>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGIII Summary for Policymakers</a></p>
         <details>
           <summary>Source details</summary>
           <p>IPCC AR6 WGIII SPM B.3.4 and footnote 21. Top 10% spend more than USD 23 PPP per capita per day; bottom 50% spend less than USD 3 PPP. Ranges reflect spending and method differences. Not a personal rank.</p>
@@ -477,22 +522,25 @@
           <span class="tag science">IPCC AR6 WGII / SYR</span>
           <p class="num">3.3–3.6 billion</p>
           <p class="scope">People living in contexts highly vulnerable to climate change. This is a population-context figure, not a count of people already harmed.</p>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGII Summary for Policymakers</a></p>
         </article>
         <article class="card">
           <span class="tag science">2010–2020</span>
           <p class="num">15×</p>
           <p class="scope">Human mortality from floods, droughts and storms was 15 times higher in highly vulnerable regions than in regions with very low vulnerability. This is a historical ratio across vulnerability classes, not a climate-attribution share and not a named-victim count.</p>
+          <p class="src"><a href="https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf" rel="noreferrer">IPCC AR6 Synthesis Report Summary for Policymakers</a></p>
         </article>
       </div>
 
       <article class="card" style="margin-top:0.85rem">
-        <span class="tag hold">Candidate card · CI-05 hold for app adoption</span>
+        <span class="tag candidate">Candidate educational display</span>
         <h2>Heat-related mortality, 2023</h2>
         <p class="num">Approximately 710,000</p>
-        <p class="scope">Lancet Countdown 2026 indicator headline: estimated global heat-related deaths in 2023. About 71.5% model-attributed to human-caused climate change. Modelled estimate, not a civil-registration census of named victims. Publisher headline only. Exact workbook reproduction remains a separate review. This card is not adopted app copy.</p>
+        <p class="scope">Lancet Countdown 2026: estimated global heat-related deaths in 2023. About 71.5% model-attributed to human-caused climate change. Modelled estimate, not a census of named victims.</p>
+        <p class="src"><a href="https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality" rel="noreferrer">Lancet Countdown 2026 indicator 1.1.5</a></p>
         <details>
           <summary>Source details</summary>
-          <p>Lancet Countdown 2026 indicator 1.1.5. Year is 2023. Attribution is modelled. Exposure-response held constant; adaptation not captured. HQ holds CI-05 for app adoption until exact workbook and copy review clears it.</p>
+          <p>Lancet Countdown 2026 indicator 1.1.5. Year is 2023. Attribution is modelled. Exposure-response held constant; adaptation not captured. Publisher approximate headline only. Exact workbook reproduction remains a separate review. HQ holds CI-05 for app adoption until exact workbook and copy review clears it. This card is not adopted app copy.</p>
         </details>
       </article>
 
@@ -501,16 +549,61 @@
           <span class="tag candidate">Lancet 2026 · global 2025</span>
           <p class="num">573 billion</p>
           <p class="scope">Modelled potential work hours lost to heat in 2025, globally. Not observed missed shifts, wages, or household losses. Not an India figure.</p>
+          <p class="src"><a href="https://2026.data.lancetcountdown.org/data-explorer/1.1.3-change-in-labour-capacity" rel="noreferrer">Lancet Countdown 2026 indicator 1.1.3</a></p>
         </article>
         <article class="card">
           <span class="tag candidate">Wiens 2016</span>
           <p class="num">47% of 976</p>
           <p class="scope">Surveyed plant and animal species with climate-related local population loss. Local loss is not global extinction.</p>
+          <p class="src"><a href="https://doi.org/10.1371/journal.pbio.2001104" rel="noreferrer">Wiens 2016, PLOS Biology</a></p>
         </article>
         <article class="card">
           <span class="tag candidate">NOAA CRW</span>
           <p class="num">84.4%</p>
           <p class="scope">World coral-reef area under bleaching-level heat stress from 1 January 2023 to 30 September 2025. Heat-stress area is not observed bleaching or death.</p>
+          <p class="src"><a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php" rel="noreferrer">NOAA Coral Reef Watch fourth-event status</a></p>
+        </article>
+      </div>
+
+      <div class="pair">
+        <article class="card">
+          <span class="tag science">Heat and people</span>
+          <h2>Heat effects stay aggregate</h2>
+          <p class="scope">Existing candidate figures only. Not a live casualty counter and not a named-victim count.</p>
+          <svg viewBox="0 0 320 148" role="img" aria-label="Schematic of aggregate heat and people figures: 3.3 to 3.6 billion people in highly vulnerable contexts; approximately 710,000 estimated global heat-related deaths in 2023; 573 billion modelled potential work hours lost to heat in 2025.">
+            <circle cx="46" cy="42" r="16" fill="#dfe8e2" stroke="#2d4a3c"/>
+            <circle cx="46" cy="36" r="6" fill="#2d4a3c"/>
+            <path d="M30 58c4-10 28-10 32 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            <circle cx="78" cy="42" r="16" fill="#dfe8e2" stroke="#2d4a3c"/>
+            <circle cx="78" cy="36" r="6" fill="#2d4a3c"/>
+            <path d="M62 58c4-10 28-10 32 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            <text x="108" y="40" fill="#161410" font-size="12">3.3–3.6 billion</text>
+            <text x="108" y="56" fill="#6f6a61" font-size="10">highly vulnerable contexts</text>
+            <circle cx="46" cy="96" r="18" fill="#f3e4d8" stroke="#b85c38" stroke-width="2"/>
+            <path d="M46 82v-8M46 118v-6M28 96h-8M72 96h-8" stroke="#b85c38" stroke-width="2"/>
+            <text x="108" y="92" fill="#161410" font-size="12">About 710,000 · 2023</text>
+            <text x="108" y="108" fill="#6f6a61" font-size="10">estimated heat-related deaths</text>
+            <rect x="28" y="124" width="86" height="10" rx="5" fill="#ddd6c6"/>
+            <rect x="28" y="124" width="62" height="10" rx="5" fill="#8c4a32"/>
+            <text x="124" y="133" fill="#161410" font-size="11">573 billion potential hours · 2025</text>
+          </svg>
+        </article>
+        <article class="card">
+          <span class="tag science">Ecological effects</span>
+          <h2>Local loss is not global extinction</h2>
+          <p class="scope">Existing candidate figures only. Heat-stress area is not observed bleaching or death.</p>
+          <svg viewBox="0 0 320 148" role="img" aria-label="Schematic of ecological figures: 47 percent of 976 surveyed species with climate-related local population loss; 84.4 percent of world coral-reef area under bleaching-level heat stress from January 2023 to September 2025.">
+            <ellipse cx="52" cy="48" rx="28" ry="18" fill="#dfe8e2" stroke="#2d4a3c"/>
+            <path d="M40 48c6-10 18-10 24 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            <circle cx="44" cy="46" r="3" fill="#2f4d66"/>
+            <circle cx="60" cy="44" r="3" fill="#8c4a32"/>
+            <text x="92" y="42" fill="#161410" font-size="12">47% of 976 species</text>
+            <text x="92" y="58" fill="#6f6a61" font-size="10">local population loss, not extinction</text>
+            <path d="M28 108c10-16 22-16 32 0c10-16 22-16 32 0" fill="none" stroke="#2f4d66" stroke-width="3"/>
+            <path d="M36 118h48" stroke="#b85c38" stroke-width="3"/>
+            <text x="92" y="108" fill="#161410" font-size="12">84.4% reef area</text>
+            <text x="92" y="124" fill="#6f6a61" font-size="10">bleaching-level heat stress, 2023–2025</text>
+          </svg>
         </article>
       </div>
 
@@ -518,6 +611,7 @@
         <span class="tag science">Adaptation</span>
         <h2>Adaptation progress is uneven</h2>
         <p class="scope">IPCC AR6 WGII: observed adaptation gaps remain. Soft limits can be overcome mainly by addressing financial, governance, institutional and policy constraints. Hard limits have been reached in some ecosystems. This is not a country ranking.</p>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_SummaryForPolicymakers.pdf" rel="noreferrer">IPCC AR6 WGII Summary for Policymakers</a></p>
       </article>
 
       <div class="psi-box">
