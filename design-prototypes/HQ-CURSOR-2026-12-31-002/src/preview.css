@@ -289,17 +289,13 @@ body {
   box-sizing: border-box;
   width: 100%;
   max-width: 760px;
-  margin: 1.5rem auto 0;
-  padding: 0.85rem 1rem 0.4rem;
+  margin: 1.25rem auto 0;
+  padding: 0.7rem 1rem 1.1rem;
   border-top: 1px solid var(--color-border);
   font-size: 0.75rem;
   line-height: 1.45;
   text-align: left;
   color: var(--color-muted-foreground);
-}
-
-.panel[data-view="home"] .home-destinations:last-child {
-  margin-bottom: 1.25rem;
 }
 
 .panel[data-view="home"][data-at-bottom="true"] .home-dest-card[data-dir="down"],
@@ -423,11 +419,6 @@ body {
   }
 
   .home-quiet-footer {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  .panel[data-view="home"] > .home-destinations {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }

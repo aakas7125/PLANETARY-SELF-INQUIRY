@@ -2,7 +2,7 @@
 
 **Status:** Isolated offline preview. Not production navigation. Not adopted copy. Not public release.
 
-**Task:** HQ-CURSOR-2026-12-31-002 · Issue [#292](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/292) · Cycle INITIAL-1
+**Task:** HQ-CURSOR-2026-12-31-002 · Issue [#292](https://github.com/aakas7125/PLANETARY-SELF-INQUIRY/issues/292) · Cycle CORRECTION-1
 
 **Prior artifacts preserved:** [`design-prototypes/HQ-CURSOR-2026-12-31-001/`](../HQ-CURSOR-2026-12-31-001/), [`010`](../HQ-CURSOR-2026-12-30-010/), [`009`](../HQ-CURSOR-2026-12-30-009/), [`007`](../HQ-CURSOR-2026-12-30-007/), and earlier climate prototypes remain unchanged. Backup ref `backup/homepage-before-climate-entry-2026-12-30` is untouched.
 
@@ -14,7 +14,7 @@ This directory contains preview source, this README, and one self-contained HTML
 - Copied from merged prototype 001. Household Ledger, climate picture-window story, navigation gestures, Ctrl-wheel exemption, and other sections stay as in 001.
 - Home uses the existing Protect Four type and palette. Hero text, source links, and naming semantics are unchanged.
 - The four name fields keep the actual initial household-store values (`You`, `The one beside you`, `A child`, `A parent`). Visible labels and a presentation-only muted default style make the fields look editable. Typed names stay in the store across navigation and reset restores the starting values.
-- Duplicate small inline home CTAs are removed. Two equal-weight destination cards sit immediately after the name card, with the seeing-device disclaimer in a quiet footer after them. The same destination pair remains at the true end of the home panel.
+- Duplicate small inline home CTAs are removed. One pair of equal-weight destination cards sits immediately after the name card. The intact seeing-device disclaimer is the last home-panel element, in a quiet footer after that pair.
 - Climate Change & Injustice remains closed until deliberately opened. The accepted [`#283` / 007 story block](../HQ-CURSOR-2026-12-30-007/index.html) remains embedded byte-identically.
 
 Out of scope: production routes, `app/**` edits, backup-branch edits, source-registry or contract edits, AP corpus, hosting, Render, release, private drafts, and personal data.

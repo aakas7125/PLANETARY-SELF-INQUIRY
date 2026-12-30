@@ -13,7 +13,7 @@ import { PhoneInquiryBridge } from "@/components/phone-inquiry-bridge";
 import { ProofSection } from "@/components/proof-section";
 import { ResearchSection } from "@/components/research-section";
 import { cn } from "@/lib/utils";
-import { HomeDestinations, PreviewHero } from "./hero";
+import { PreviewHero } from "./hero";
 import { ClimateStory } from "./story-frame";
 import "../../../app/src/styles.css";
 import "./preview.css";
@@ -595,7 +595,6 @@ function App() {
             offered here as a lens for study. Quotations remain with their authors. The Protect
             Four proposition is under investigation, not presented as a scientific theorem.
           </footer>
-          <HomeDestinations labelledBy="home-continue-at-end" />
         </section>
 
         <section className="panel" data-view="ledger" hidden={view !== "ledger"}>
