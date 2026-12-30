@@ -1,0 +1,7 @@
+STATE: CURSOR_WORKING
+TASK_ID: HQ-CURSOR-2026-12-30-001
+ISSUE: 268
+CYCLE: INITIAL-1
+STARTING_MAIN: 555d7ccbbba464ccf3aa8dfb2ab26e8e907ce04d
+BRANCH: cursor/hq-cursor-2026-12-30-001-smartphone-visual
+Self-merge: NO
