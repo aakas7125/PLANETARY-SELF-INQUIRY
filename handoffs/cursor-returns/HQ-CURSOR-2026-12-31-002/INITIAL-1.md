@@ -7,7 +7,7 @@
 - Starting main SHA: `446b9f978f88ec22ef8699ffd83abe8d19dab8ba`
 - Branch: `cursor/hq-cursor-2026-12-31-002-home-editorial-polish`
 - VALIDATED_IMPLEMENTATION_HEAD: `4449adc99932230ba135214fe5d911fd422840b9`
-- EVIDENCE_RETURN_HEAD: pending
+- EVIDENCE_RETURN_HEAD: fde248e086943234dbfa4ca42b2ca4570fe0ef6e
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
