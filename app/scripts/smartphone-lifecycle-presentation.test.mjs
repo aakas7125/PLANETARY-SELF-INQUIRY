@@ -253,11 +253,13 @@ describe("generic smartphone lifecycle presentation", () => {
     assert.equal(othernessLogic.includes("lifecycle-presentation"), false);
     assert.equal(componentSource.includes("dispatch"), false);
     assert.equal(componentSource.includes("horizon"), false);
+    const illustrationSource = readApp("src/components/smartphone-lifecycle-illustrations.tsx");
     assert.match(componentSource, /describeLifecycleGuide\(\)/);
     assert.doesNotMatch(componentSource, /<SmartphoneLifecycleGuide [^>]*>/);
     assert.match(componentSource, /guide\.stages\.map/);
     assert.match(componentSource, /guide\.production\.lines/);
-    assert.match(componentSource, /<svg/);
+    assert.match(illustrationSource, /<svg/);
+    assert.match(componentSource, /StageIllustration/);
     assert.equal(componentSource.includes("25–70"), false);
     assert.equal(componentSource.includes("2–4"), false);
     assert.equal(componentSource.includes("0.3–0.7"), false);
@@ -412,10 +414,14 @@ describe("generic smartphone lifecycle presentation", () => {
     assert.deepEqual(guide.stages[7].explore.links.map((link) => link.href), [MONITOR_URL, WHO_URL]);
 
     const componentSource = readApp("src/components/smartphone-lifecycle.tsx");
+    const illustrationSource = readApp("src/components/smartphone-lifecycle-illustrations.tsx");
     assert.match(componentSource, /stage\.widerContext/);
     assert.equal(componentSource.includes("62 billion"), false);
     assert.equal(componentSource.includes("22.3%"), false);
     assert.equal(componentSource.includes("4.6 billion"), false);
+    assert.equal(illustrationSource.includes("62 billion"), false);
+    assert.equal(illustrationSource.includes("22.3%"), false);
+    assert.equal(illustrationSource.includes("4.6 billion"), false);
     assert.equal(componentSource.includes(globalHref), false);
     assert.equal(componentSource.includes("anticipated"), false);
     assert.equal(componentSource.includes("comparison-ux"), false);
