@@ -7,7 +7,7 @@
 - Starting main SHA: `e120d6d85d32ae8d3be5c13ddfcee691d7a5dc9f`
 - Branch: `cursor/hq-cursor-2026-12-31-001-sticky-story-frame`
 - VALIDATED_IMPLEMENTATION_HEAD: `11dd9e15c9d4c41c4357e406e9378b450bdfd53f`
-- EVIDENCE_RETURN_HEAD: 
+- EVIDENCE_RETURN_HEAD: `6e14a9df99a606546a2cef1860352b4c5e885bc1`
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
