@@ -7,7 +7,8 @@
 - Starting main SHA: `9c16f2464e2d32284a1503ebe5d5f55b50945199`
 - Branch: `cursor/hq-cursor-2026-12-30-008-homepage-entry-preview`
 - VALIDATED_IMPLEMENTATION_HEAD: `445e25fff74abbdfcc3019279d2c1a05cf6c101e`
-- EVIDENCE_RETURN_HEAD: recorded on the lease after this evidence-only commit
+- EVIDENCE_RETURN_HEAD: `35af9328e88ab5c30933a89d4e217c40bee0f80c`
+- Later metadata-only commit records that evidence head on this return and the cycle lease.
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
