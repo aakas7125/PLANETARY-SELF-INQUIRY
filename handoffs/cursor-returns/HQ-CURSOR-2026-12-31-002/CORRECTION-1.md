@@ -8,7 +8,7 @@
 - Prior reviewed head: `c7b72d778f6e1790a1632755a8c02f224d5ecbd5`
 - Branch: `cursor/hq-cursor-2026-12-31-002-home-editorial-polish`
 - VALIDATED_IMPLEMENTATION_HEAD: `fbd02fa3e176a310340efdc2cbfeda9109429c27`
-- EVIDENCE_RETURN_HEAD: recorded on the following metadata commit
+- EVIDENCE_RETURN_HEAD: `38ecf99158b09bcc7a44aa905bf77e3f1cba0968`
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
