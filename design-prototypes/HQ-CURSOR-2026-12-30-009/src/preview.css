@@ -1,0 +1,161 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#app,
+.shell {
+  min-height: 100%;
+  height: 100%;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.preview-notice {
+  margin: 0;
+  padding: 0.35rem 1rem 0;
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-background);
+  -webkit-overflow-scrolling: touch;
+}
+
+.panel[hidden] {
+  display: none !important;
+}
+
+.view-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-background) 92%, white);
+}
+
+.view-toolbar a,
+.view-toolbar button,
+.next-step a,
+.next-step button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.view-toolbar a.ghost,
+.view-toolbar button.ghost,
+.next-step a.ghost,
+.next-step button.ghost {
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.dest-card {
+  max-width: 42rem;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  box-shadow: 0 0 0 1px rgba(22, 20, 16, 0.08);
+}
+
+.stage[data-anim="down"] .panel.is-entering {
+  animation: pan-from-below 280ms ease;
+}
+.stage[data-anim="up"] .panel.is-entering {
+  animation: pan-from-above 280ms ease;
+}
+.stage[data-anim="right"] .panel.is-entering {
+  animation: pan-from-right 280ms ease;
+}
+.stage[data-anim="left"] .panel.is-entering {
+  animation: pan-from-left 280ms ease;
+}
+
+@keyframes pan-from-below {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes pan-from-above {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@keyframes pan-from-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes pan-from-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-anim] .panel.is-entering {
+    animation: none;
+  }
+}
+
+.story-shell {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.85rem 1rem 2.2rem;
+}
+
+.story-shell .view {
+  display: block;
+}
+
+.skip-preview {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.5rem;
+  z-index: 80;
+  opacity: 0;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.4rem 0.7rem;
+}
+.skip-preview:focus,
+.skip-preview:focus-visible {
+  opacity: 1;
+}
