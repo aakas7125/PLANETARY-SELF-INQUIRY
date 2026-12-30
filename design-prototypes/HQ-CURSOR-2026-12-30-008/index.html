@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protect Four — homepage entry preview</title>
+  <style>
+    :root {
+      --bg: #f2eee4;
+      --paper: #f7f3ea;
+      --ink: #161410;
+      --muted: #6f6a61;
+      --line: #d4cec0;
+      --pine: #2d4a3c;
+      --clay: #8c4a32;
+      --heat: #b85c38;
+      --heat-soft: #f3e4d8;
+      --science: #2f4d66;
+      --psi-soft: #efeaf4;
+      --focus: #2d4a3c;
+      --mark: #cfc8b8;
+      --mark-on: #8c4a32;
+      --mark-half: #2f4d66;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 1.05rem;
+    }
+    a { color: var(--pine); }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.5rem;
+      background: var(--pine);
+      color: #f3efe6;
+      padding: 0.4rem 0.7rem;
+      z-index: 20;
+      transform: translateY(-200%);
+    }
+    .skip:focus, .skip:focus-visible { transform: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 92%, white);
+    }
+    .bar {
+      max-width: 42rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.7rem;
+      padding: 0.5rem 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-size: 1.02rem;
+    }
+    .mark {
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 1px solid color-mix(in srgb, var(--pine) 40%, transparent);
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      place-content: center;
+      gap: 0.1rem;
+      padding: 0.34rem;
+    }
+    .mark i { width: 0.26rem; height: 0.26rem; border-radius: 999px; background: var(--pine); display: block; }
+    .mark i:last-child { background: var(--clay); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.1rem 0.15rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.42rem;
+      border-radius: 0.4rem;
+    }
+    nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+    .notice {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0.35rem 1rem 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    main { max-width: 42rem; margin: 0 auto; padding: 0.85rem 1rem 2.2rem; }
+    .view { display: none; scroll-margin-top: 7.5rem; }
+    .view:target { display: block; }
+    #home { display: block; }
+    html:has(#story:target) #home,
+    html:has(#climate-change:target) #home,
+    html:has(#climate-injustice:target) #home { display: none; }
+    html:has(#climate-change:target) #story,
+    html:has(#climate-injustice:target) #story { display: block; }
+    .kicker {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h1, h2, h3 {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin: 0;
+    }
+    h1 { font-size: clamp(1.55rem, 5vw, 2.15rem); }
+    h2 { font-size: 1.28rem; margin-top: 0.1rem; }
+    h3 { font-size: 1.05rem; margin-top: 1.15rem; }
+    .lead { margin: 0.7rem 0 0; }
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.85rem 0 0.15rem;
+    }
+    .jumps a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px var(--line);
+      color: var(--ink);
+    }
+    section.block {
+      margin-top: 1.35rem;
+      scroll-margin-top: 7.5rem;
+    }
+    .flow {
+      display: grid;
+      gap: 0.55rem;
+      margin: 0.85rem 0 0;
+    }
+    @media (min-width: 640px) {
+      html { scroll-padding-top: 6.2rem; }
+      .view, section.block { scroll-margin-top: 6.2rem; }
+      .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; }
+      nav a { font-size: 0.86rem; padding: 0.4rem 0.55rem; }
+    }
+    .step { text-align: center; }
+    .step svg { width: 100%; max-width: 9.5rem; height: 4.4rem; display: block; margin: 0 auto; }
+    .step p { margin: 0.35rem 0 0; font-size: 0.92rem; }
+    .arrow {
+      display: none;
+      align-self: center;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding-top: 1.1rem;
+    }
+    @media (min-width: 640px) {
+      .arrow { display: block; }
+    }
+    .story p { margin: 0.75rem 0 0; }
+    .figure { margin: 0.9rem 0 0; padding: 0.15rem 0 0; }
+    .num {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-size: clamp(1.55rem, 5vw, 2.05rem);
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .caption { margin: 0.25rem 0 0; color: var(--ink); }
+    .src { margin: 0.28rem 0 0; font-size: 0.78rem; }
+    .src a { color: var(--muted); }
+    .scene {
+      margin: 0.85rem 0 0;
+      background: var(--paper);
+      border-radius: 0.95rem;
+      padding: 0.7rem 0.7rem 0.8rem;
+    }
+    .scene svg { width: 100%; height: auto; display: block; }
+    .scene figcaption { margin: 0.45rem 0 0; font-size: 0.86rem; color: var(--muted); }
+    .people-pair {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 560px) {
+      .people-pair { grid-template-columns: 1fr 1fr; }
+    }
+    .people-card {
+      background: var(--paper);
+      border-radius: 0.85rem;
+      padding: 0.7rem 0.7rem 0.8rem;
+    }
+    .who { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .marks {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 0.18rem;
+      margin: 0.55rem 0 0.45rem;
+    }
+    .marks span {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 999px 999px 0.35rem 0.35rem;
+      background: var(--mark);
+    }
+    .marks.top span:nth-child(-n+10) { background: var(--mark-on); }
+    .marks.half span:nth-child(-n+50) { background: var(--mark-half); }
+    .bars { margin-top: 0.9rem; display: grid; gap: 0.7rem; }
+    .bar-row { display: grid; gap: 0.2rem; }
+    .bar-label { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.86rem; }
+    .track {
+      position: relative;
+      height: 1.05rem;
+      background: #e4ddd0;
+      border-radius: 999px;
+    }
+    .fill {
+      position: absolute;
+      top: 0.12rem;
+      bottom: 0.12rem;
+      border-radius: 999px;
+    }
+    .fill.top { left: 34%; width: 11%; background: var(--clay); }
+    .fill.half { left: 13%; width: 2%; background: var(--science); }
+    .tick {
+      position: absolute;
+      top: -0.12rem;
+      width: 0.18rem;
+      height: 1.28rem;
+      border-radius: 999px;
+    }
+    .tick.top { background: var(--clay); }
+    .tick.half { background: var(--science); }
+    .tick.a { left: calc(34% - 0.09rem); }
+    .tick.b { left: calc(45% - 0.09rem); }
+    .tick.c { left: calc(13% - 0.09rem); }
+    .tick.d { left: calc(15% - 0.09rem); }
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .split {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 560px) {
+      .split { grid-template-columns: 1fr 1fr; }
+    }
+    .split article {
+      background: var(--paper);
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.8rem 0.85rem;
+    }
+    .species {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem;
+      align-items: center;
+      margin-top: 0.9rem;
+    }
+    .species svg { width: 4.4rem; height: 3.4rem; display: block; }
+    details { margin-top: 0.7rem; }
+    details:not([open]) > :not(summary) { display: none !important; }
+    summary { cursor: pointer; color: var(--pine); font-size: 0.88rem; }
+    details p, details li, details td, details th { font-size: 0.86rem; color: var(--muted); }
+    details table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
+    details th, details td { text-align: left; padding: 0.2rem 0.35rem 0.2rem 0; vertical-align: top; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.95rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.7rem;
+      text-decoration: none;
+      background: var(--pine);
+      color: #f3efe6;
+      font-size: 0.92rem;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--pine);
+      box-shadow: inset 0 0 0 1px var(--pine);
+    }
+    .paths {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.95rem;
+    }
+    @media (min-width: 560px) {
+      .paths { grid-template-columns: 1fr 1fr; }
+    }
+    .path {
+      background: var(--paper);
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.8rem;
+    }
+    .path p { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+    .psi-box {
+      margin-top: 1.25rem;
+      padding: 0.85rem 0.9rem;
+      border-radius: 0.9rem;
+      background: var(--psi-soft);
+    }
+    .psi-box p { margin: 0.35rem 0 0; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 0.85rem 1rem 1.1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    ul.plain { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+
+    /* Homepage preview wrapper. Story article CSS above is copied from the accepted 007 prototype. */
+    html { scroll-padding-top: 8.4rem; }
+    .bar { max-width: 72rem; }
+    .notice { max-width: 72rem; }
+    main { max-width: 72rem; }
+    html:has(#story:target) main,
+    html:has(#climate-change:target) main,
+    html:has(#climate-injustice:target) main { max-width: 42rem; }
+    html:has(#phone:target) #home,
+    html:has(#ledger:target) #home,
+    html:has(#dependencies:target) #home,
+    html:has(#framework:target) #home,
+    html:has(#papers:target) #home,
+    html:has(#journey:target) #home,
+    html:has(#principles:target) #home { display: none; }
+    .welcome h1 { font-size: clamp(1.7rem, 4.6vw, 2.55rem); max-width: 22ch; }
+    .welcome .lead { max-width: 40rem; }
+    .entry-grid {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+    }
+    @media (min-width: 860px) {
+      .entry-grid { grid-template-columns: 1.15fr 1fr 1fr; }
+    }
+    .entry {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-radius: 1.05rem;
+      padding: 0.85rem 0.9rem 1rem;
+      box-shadow: inset 0 0 0 1px var(--line);
+      min-width: 0;
+    }
+    .entry.climate { background: #f6efe4; }
+    .entry svg.art { width: 100%; height: auto; display: block; border-radius: 0.8rem; }
+    .entry h2 { margin-top: 0.7rem; font-size: 1.22rem; }
+    .entry p { margin: 0.4rem 0 0; font-size: 0.95rem; }
+    .entry .cta-row { margin-top: auto; padding-top: 0.85rem; }
+    .more {
+      margin-top: 1.35rem;
+      padding-top: 0.2rem;
+    }
+    .more h2 { font-size: 1.15rem; }
+    .more-list {
+      display: grid;
+      gap: 0.55rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    @media (min-width: 700px) {
+      .more-list { grid-template-columns: 1fr 1fr; }
+    }
+    .more-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 0.8rem;
+      padding: 0.7rem 0.8rem;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .more-list span { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 0.2rem; }
+    .preview-note {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 0.85rem;
+      background: var(--heat-soft);
+    }
+    .stage-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 640px) {
+      .stage-grid.prod { grid-template-columns: 1fr 1fr; }
+    }
+    .stage {
+      background: var(--paper);
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.7rem 0.75rem;
+      min-width: 0;
+    }
+    .stage svg { width: 100%; height: auto; display: block; }
+    .stage h3 { margin-top: 0.45rem; }
+    .stage p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+    .group {
+      margin-top: 0.95rem;
+      padding: 0.7rem;
+      border-radius: 0.95rem;
+      background: color-mix(in srgb, var(--paper) 70%, #dfe8e2);
+    }
+    .group.later {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pine) 35%, transparent);
+      border-style: dashed;
+    }
+    .plain-page p { margin: 0.7rem 0 0; }
+    .route-map { margin: 0.7rem 0 0; padding-left: 1.15rem; }
+    .route-map li { margin: 0.28rem 0; }
+    @media (max-width: 420px) {
+      nav a { font-size: 0.74rem; padding: 0.38rem 0.34rem; }
+      .welcome h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Protect Four
+      </a>
+      <nav aria-label="Homepage preview destinations">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#story" data-view="story">Climate Change &amp; Injustice</a>
+        <a href="#phone" data-view="phone">Phone inquiry</a>
+        <a href="#ledger" data-view="ledger">Ledger</a>
+        <a href="#dependencies" data-view="dependencies">Dependencies</a>
+        <a href="#framework" data-view="framework">Framework</a>
+        <a href="#papers" data-view="papers">Papers</a>
+        <a href="#journey" data-view="journey">Journey</a>
+        <a href="#principles" data-view="principles">Principles</a>
+      </nav>
+    </div>
+  </header>
+  <p class="notice">Offline homepage comparison only. Not the live site. No sign-up and no personal details are collected.</p>
+
+  <main id="main">
+    <section class="view welcome" id="home" aria-labelledby="home-title">
+      <p class="kicker">A living ledger</p>
+      <h1 id="home-title">If you want to protect just four people, you have to protect the whole planet.</h1>
+      <p class="lead">This page is a first look at three ways to begin: a short climate story, a phone question, and a household ledger. You can open any one of them. Nothing here asks you to sign in, name anyone, or choose a purchase.</p>
+      <div class="jumps" aria-label="Climate story sections">
+        <a href="#climate-change">Why it is heating</a>
+        <a href="#climate-injustice">Who is most affected</a>
+      </div>
+
+      <div class="entry-grid">
+        <article class="entry climate" id="home-climate">
+          <svg class="art" viewBox="0 0 320 140" role="img" aria-label="Drawing of a warming landscape with a sun, dry ground, and a small shelter. Not a photograph.">
+            <rect width="320" height="140" rx="16" fill="#f3e4d8"/>
+            <circle cx="52" cy="40" r="18" fill="#e2a15a"/>
+            <path d="M0 92c40-16 80-10 120 0s80 14 120 0 50-16 80-6v54H0z" fill="#d7c7a4"/>
+            <path d="M0 112c50-10 90-4 140 4s90 6 140-2 30-8 40-4v30H0z" fill="#c4b089"/>
+            <rect x="214" y="78" width="54" height="34" rx="3" fill="#efe6d4" stroke="#2d4a3c" stroke-width="2"/>
+            <path d="M208 80l33-22 33 22" fill="#8c4a32"/>
+            <circle cx="168" cy="58" r="18" fill="#2d4a3c"/>
+            <rect x="174" y="70" width="6" height="36" fill="#6b4634"/>
+          </svg>
+          <p class="kicker" style="margin-top:0.75rem">Primary destination</p>
+          <h2>Climate Change &amp; Injustice</h2>
+          <p>A short illustrated story about why the Earth is getting hotter, and why the burden is not shared equally.</p>
+          <div class="cta-row">
+            <a class="btn" href="#story">Open the climate story</a>
+            <a class="btn ghost" href="#climate-change">Climate</a>
+            <a class="btn ghost" href="#climate-injustice">Unequal impacts</a>
+          </div>
+        </article>
+
+        <article class="entry" id="home-phone">
+          <svg class="art" viewBox="0 0 320 140" role="img" aria-label="Drawing of a phone, a charging cable, and a small repair mark. Not a product photo.">
+            <rect width="320" height="140" rx="16" fill="#dfe8e2"/>
+            <rect x="128" y="22" width="52" height="90" rx="8" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="3"/>
+            <path d="M146 98h16" stroke="#2d4a3c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M180 78c18 12 34 12 48 0" stroke="#2d4a3c" stroke-width="3" stroke-linecap="round"/>
+            <rect x="228" y="70" width="28" height="16" rx="3" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="2"/>
+            <path d="M70 48l22 22M80 42l22 22" stroke="#2d4a3c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M74 78h28" stroke="#8c4a32" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <p class="kicker" style="margin-top:0.75rem">Existing path</p>
+          <h2>Phone inquiry</h2>
+          <p>Follow one phone question through to your own choice. Keep, repair, used, refurbished, and new remain legitimate.</p>
+          <div class="cta-row">
+            <a class="btn" href="#phone">See the phone path</a>
+          </div>
+        </article>
+
+        <article class="entry" id="home-ledger">
+          <svg class="art" viewBox="0 0 320 140" role="img" aria-label="Drawing of a simple household ledger with four marks and a few bars. Not a calculator screen.">
+            <rect width="320" height="140" rx="16" fill="#efeaf4"/>
+            <rect x="36" y="28" width="248" height="86" rx="12" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="2"/>
+            <circle cx="68" cy="54" r="8" fill="#2d4a3c"/>
+            <circle cx="92" cy="54" r="8" fill="#2d4a3c"/>
+            <circle cx="116" cy="54" r="8" fill="#2d4a3c"/>
+            <circle cx="140" cy="54" r="8" fill="#8c4a32"/>
+            <rect x="60" y="76" width="120" height="10" rx="5" fill="#2d4a3c"/>
+            <rect x="60" y="92" width="86" height="10" rx="5" fill="#8c4a32"/>
+            <rect x="196" y="72" width="64" height="30" rx="6" fill="#dfe8e2"/>
+          </svg>
+          <p class="kicker" style="margin-top:0.75rem">Existing path</p>
+          <h2>Household Ledger</h2>
+          <p>Look at household consumption as a claim on shared systems. The live ledger already exists in the app. This preview does not run it.</p>
+          <div class="cta-row">
+            <a class="btn" href="#ledger">See the ledger path</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Other paths already on the site</h2>
+        <p class="lead">These destinations remain part of the current website. They are not replaced by the climate story. This offline file explains each one; it does not open the live pages.</p>
+        <ul class="more-list">
+          <li><a href="#dependencies">Dependencies<span>Follow how heat, food, water, and other systems reach beyond a household. Live anchor: /#proof</span></a></li>
+          <li><a href="#framework">Framework<span>Acharya Prashant’s AP Framework, offered as a lens. Live anchor: /#framework</span></a></li>
+          <li><a href="#papers">Papers<span>Canonical papers already stored in the repository. Live anchor: /#papers</span></a></li>
+          <li><a href="#journey">Journey<span>How Planetary Self-Inquiry assembled itself. Live route: /journey</span></a></li>
+          <li><a href="#principles">Principles<span>What PSI promises you. Live route: /constitution</span></a></li>
+        </ul>
+      </section>
+    </section>
+
+    <article class="view story" id="story" aria-labelledby="story-title">
+      <p class="kicker">Climate Change &amp; Injustice</p>
+      <h1 id="story-title">A short story about a warming world</h1>
+      <div class="jumps">
+        <a href="#climate-change">Why it is heating</a>
+        <a href="#climate-injustice">Who is most affected</a>
+      </div>
+
+      <section class="block" id="climate-change" aria-labelledby="cc-title">
+        <h2 id="cc-title">Why is the Earth getting hotter?</h2>
+        <div class="flow" role="img" aria-label="Illustrated flow: burning fuels and other human activity release greenhouse gases, then less heat escapes, then the world gets warmer.">
+          <div class="step">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <rect x="18" y="34" width="22" height="20" rx="2" fill="#2d4a3c"/>
+              <rect x="46" y="24" width="18" height="30" rx="2" fill="#8c4a32"/>
+              <rect x="70" y="18" width="16" height="36" rx="2" fill="#2f4d66"/>
+              <path d="M26 34c0-10 8-16 8-16s8 6 8 16" fill="none" stroke="#6f6a61" stroke-width="2"/>
+              <circle cx="100" cy="22" r="7" fill="#b85c38"/>
+            </svg>
+            <p>Burning fuels and other human activity release greenhouse gases.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <circle cx="60" cy="36" r="16" fill="#f3e4d8" stroke="#b85c38" stroke-width="3"/>
+              <path d="M60 14v-6M60 64v-6M38 36h-6M88 36h-6" stroke="#b85c38" stroke-width="2"/>
+              <path d="M28 54c14-10 50-10 64 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            </svg>
+            <p>Less of that heat escapes back into space.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <circle cx="60" cy="32" r="18" fill="#dfe8e2" stroke="#2d4a3c" stroke-width="2"/>
+              <path d="M42 50c8-8 28-8 36 0" fill="none" stroke="#2f4d66" stroke-width="2"/>
+              <circle cx="88" cy="18" r="6" fill="#b85c38"/>
+            </svg>
+            <p>The world gets warmer.</p>
+          </div>
+        </div>
+        <p>Carbon dioxide builds up and keeps affecting the climate for a long time. Methane warms strongly while it is in the air, and it is shorter-lived than carbon dioxide.</p>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">Source</a></p>
+
+        <div class="figure">
+          <p class="num">+1.47°C</p>
+          <p class="caption">Earth was 1.47°C warmer on average in January–September 2026 than in 1850–1900. Preliminary.</p>
+          <p class="src"><a href="https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" rel="noreferrer">Source</a></p>
+        </div>
+
+        <h2 id="living-title" style="margin-top:1.2rem">What does that mean for living things?</h2>
+        <div class="figure">
+          <p class="num">About 710,000</p>
+          <p class="caption">Estimated heat-related deaths worldwide in 2023. About 71.5% of that modelled estimate is attributed to human-caused climate change. Not a live count.</p>
+          <p class="src"><a href="https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality" rel="noreferrer">Source</a></p>
+        </div>
+        <div class="species">
+          <svg viewBox="0 0 88 64" aria-hidden="true">
+            <ellipse cx="28" cy="28" rx="18" ry="12" fill="#dfe8e2" stroke="#2d4a3c"/>
+            <path d="M18 28c5-8 15-8 20 0" fill="none" stroke="#2d4a3c" stroke-width="2"/>
+            <circle cx="24" cy="26" r="2.4" fill="#2f4d66"/>
+            <circle cx="34" cy="25" r="2.4" fill="#8c4a32"/>
+            <path d="M52 40c8-12 18-12 26 0" fill="none" stroke="#2f4d66" stroke-width="2.4"/>
+          </svg>
+          <div>
+            <p class="num" style="font-size:1.45rem">47% of 976</p>
+            <p class="caption">A 2016 study found climate-related local population loss in 47% of 976 surveyed species. Not global extinction.</p>
+            <p class="src"><a href="https://doi.org/10.1371/journal.pbio.2001104" rel="noreferrer">Source</a></p>
+          </div>
+        </div>
+
+        <details>
+          <summary>Sources and learn more</summary>
+          <p>Human activity has warmed the air, ocean, and land. The flow above is a simple picture of that finding, not a personal cause-and-effect story.</p>
+          <p>Carbon dioxide has several lifetimes and stays in play for a long time. Methane’s reported perturbation lifetime is 11.8 ± 1.8 years. That is not the same as saying methane is gone after about 12 years.</p>
+          <p>A common comparison is Global Warming Potential. GWP-20 looks at 20 years. GWP-100 looks at 100 years. Figures below are for a 1 kg pulse, relative to carbon dioxide. They are a comparison choice, not a physical constant.</p>
+          <table>
+            <thead>
+              <tr><th>Gas</th><th>20-year</th><th>100-year</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Non-fossil methane</td><td>79.7 ± 25.8</td><td>27.0 ± 11</td></tr>
+              <tr><td>Fossil methane</td><td>82.5 ± 25.8</td><td>29.8 ± 11</td></tr>
+            </tbody>
+          </table>
+          <p>Fossil methane figures are slightly higher because they include carbon dioxide from fossil-carbon oxidation.</p>
+          <p><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07.pdf" rel="noreferrer">IPCC AR6 WGI Chapter 7, Table 7.15</a></p>
+          <p>The 1.47 °C figure is an interim World Meteorological Organization update for January–September 2026, recorded as 1.47 °C ± 0.13 °C. It may rise later in the year. It is not a finished yearly report, and it is not a statement that a long-term threshold has been crossed. The full-report PDF was not independently read in the earlier appraisal.</p>
+          <p><a href="https://public.wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" rel="noreferrer">WMO 9 November 2026 press release</a></p>
+          <p>An earlier dated figure: global surface temperature in 2011–2020 was 1.09 [0.95 to 1.20] °C higher than 1850–1900. That is not a 2026 observation.</p>
+          <p><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noreferrer">IPCC AR6 WGI Summary for Policymakers</a></p>
+          <p>The heat-death figure is a publisher approximate headline for 2023. The method holds exposure-response constant and does not capture adaptation. App adoption of this candidate remains on hold pending exact workbook and copy review.</p>
+          <p>These monitor links open only if clicked. None of them is a death counter.</p>
+          <ul class="plain">
+            <li><a href="https://gml.noaa.gov/ccgg/trends/" rel="noreferrer">NOAA GML CO₂ trends</a></li>
+            <li><a href="https://pulse.climate.copernicus.eu/" rel="noreferrer">Copernicus Climate Pulse</a></li>
+            <li><a href="https://www.climatecentral.org/climate-shift-index" rel="noreferrer">Climate Central Climate Shift Index</a></li>
+            <li><a href="https://coralreefwatch.noaa.gov/product/5km/index.php" rel="noreferrer">NOAA Coral Reef Watch daily 5 km</a></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="block" id="climate-injustice" aria-labelledby="ci-title">
+        <h2 id="ci-title">Is the burden shared equally?</h2>
+        <p>Contribution and harm are uneven. The pictures below are drawings, not photographs of named people or places.</p>
+
+        <h3>Who contributes?</h3>
+        <p>Across the world, higher-income households generally have a much larger carbon footprint. IPCC-reviewed studies compare households by income per person.</p>
+        <p>Each mark stands for one household in a group of 100. The marks illustrate the groups; they are not actual individuals. This is not a map of countries.</p>
+        <div class="people-pair">
+          <article class="people-card">
+            <p class="who">Highest-income 10%</p>
+            <div class="marks top" role="img" aria-label="Ten of 100 household marks filled, illustrating the highest-income 10% of households.">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="num">34–45%</p>
+            <p class="caption">of global household consumption emissions</p>
+          </article>
+          <article class="people-card">
+            <p class="who">Lowest-income 50%</p>
+            <div class="marks half" role="img" aria-label="Fifty of 100 household marks filled, illustrating the lowest-income 50% of households.">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="num">13–15%</p>
+            <p class="caption">of global household consumption emissions</p>
+          </article>
+        </div>
+        <div class="bars" role="img" aria-label="Range bars: highest-income 10% account for 34–45% of global household consumption emissions; lowest-income 50% account for 13–15%.">
+          <div class="bar-row">
+            <div class="bar-label"><span>Highest-income 10%, range</span><span>34–45%</span></div>
+            <div class="track"><span class="fill top"></span><span class="tick top a"></span><span class="tick top b"></span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Lowest-income 50%, range</span><span>13–15%</span></div>
+            <div class="track"><span class="fill half"></span><span class="tick half c"></span><span class="tick half d"></span></div>
+          </div>
+          <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        </div>
+        <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2/" rel="noreferrer">Source</a></p>
+        <p>These shares are of global household consumption emissions, not all worldwide emissions. A high-emitting household is not shown here as the cause of a named person.</p>
+
+        <h3>Who has to live with the consequences?</h3>
+        <figure class="scene">
+          <svg viewBox="0 0 640 280" role="img" aria-label="Illustrative drawing, not a photograph: on the left, a person works outdoors in strong sun with little shade; on the right, another person rests in tree shade beside a simple shelter and a water jar.">
+            <rect width="640" height="280" fill="#f3e4d8"/>
+            <circle cx="86" cy="52" r="28" fill="#e2a15a"/>
+            <circle cx="86" cy="52" r="18" fill="#d4843d"/>
+            <path d="M0 188c70-28 140-18 210 0s140 22 210 0 140-28 220-8v100H0z" fill="#d7c7a4"/>
+            <path d="M0 214c80-16 150-8 230 6s160 10 240-4 120-18 170-8v72H0z" fill="#c4b089"/>
+            <g>
+              <ellipse cx="168" cy="214" rx="34" ry="8" fill="#b39a72"/>
+              <circle cx="168" cy="118" r="16" fill="#6b4634"/>
+              <path d="M150 118c2-16 34-16 36 0" fill="#3f2a20"/>
+              <rect x="154" y="134" width="28" height="42" rx="8" fill="#8c4a32"/>
+              <path d="M154 146h-18l-8 22" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M182 146h20l14 10" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M160 176l-8 36" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M176 176l10 36" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M196 156l22-8" stroke="#2d4a3c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M214 140v28" stroke="#2f4d66" stroke-width="3"/>
+            </g>
+            <path d="M320 36v208" stroke="#d4cec0" stroke-width="2" stroke-dasharray="6 8"/>
+            <g>
+              <rect x="470" y="148" width="92" height="62" rx="4" fill="#efe6d4" stroke="#2d4a3c" stroke-width="3"/>
+              <path d="M462 150l54-36 54 36" fill="#8c4a32"/>
+              <rect x="504" y="176" width="22" height="34" fill="#2f4d66"/>
+              <circle cx="392" cy="92" r="34" fill="#2d4a3c"/>
+              <circle cx="424" cy="108" r="26" fill="#3d624f"/>
+              <rect x="404" y="118" width="10" height="78" fill="#6b4634"/>
+              <ellipse cx="448" cy="214" rx="36" ry="8" fill="#b39a72"/>
+              <circle cx="448" cy="132" r="15" fill="#6b4634"/>
+              <path d="M432 132c2-14 30-14 32 0" fill="#3f2a20"/>
+              <rect x="434" y="148" width="28" height="40" rx="8" fill="#2f4d66"/>
+              <path d="M434 160h-16" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M462 160h16" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M440 188l-6 28" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M456 188l8 28" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="508" cy="214" rx="12" ry="8" fill="#c9b48a"/>
+              <rect x="500" y="196" width="16" height="18" rx="3" fill="#b85c38"/>
+            </g>
+          </svg>
+          <figcaption>Illustrative drawing, not a documentary photo. Shade, cooling, and shelter differ. This is not a picture of a nation, and it does not show a named person already harmed.</figcaption>
+        </figure>
+        <div class="split">
+          <article>
+            <p class="num">3.3–3.6 billion</p>
+            <p class="caption">people live in contexts highly vulnerable to climate change. That is not a count of people already harmed.</p>
+            <p class="src"><a href="https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_SummaryForPolicymakers.pdf" rel="noreferrer">Source</a></p>
+          </article>
+          <article>
+            <p class="num">15×</p>
+            <p class="caption">2010–2020: deaths from floods, droughts and storms were 15 times higher in highly vulnerable regions than in very low vulnerability regions.</p>
+            <p class="src"><a href="https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf" rel="noreferrer">Source</a></p>
+          </article>
+        </div>
+        <p>People with the greatest ability to adapt are not necessarily those facing the greatest risk.</p>
+
+        <h3>When heat changes the ability to work</h3>
+        <figure class="scene">
+          <svg viewBox="0 0 640 250" role="img" aria-label="Illustrative drawing: a worker in a field under a hot sun, then the same kind of worker pausing in shade with water. Not a photograph.">
+            <rect width="640" height="250" fill="#e7eef4"/>
+            <circle cx="78" cy="48" r="26" fill="#e2a15a"/>
+            <path d="M0 168c90-24 170-10 250 8s170 16 250-6 100-20 140-8v88H0z" fill="#c9b48a"/>
+            <g>
+              <ellipse cx="210" cy="196" rx="40" ry="8" fill="#b39a72"/>
+              <circle cx="206" cy="96" r="16" fill="#6b4634"/>
+              <path d="M188 96c2-16 34-16 36 0" fill="#3f2a20"/>
+              <rect x="192" y="112" width="28" height="44" rx="8" fill="#8c4a32"/>
+              <path d="M192 126h-20l-6 26" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M220 126h22l10 8" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M198 156l-10 38" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M214 156l12 38" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M168 168h70" stroke="#2d4a3c" stroke-width="3"/>
+              <path d="M176 168v18M196 168v18M216 168v18" stroke="#2d4a3c" stroke-width="2"/>
+            </g>
+            <path d="M320 28v194" stroke="#d4cec0" stroke-width="2" stroke-dasharray="6 8"/>
+            <g>
+              <circle cx="470" cy="78" r="36" fill="#2d4a3c"/>
+              <circle cx="504" cy="96" r="26" fill="#3d624f"/>
+              <rect x="482" y="108" width="10" height="78" fill="#6b4634"/>
+              <ellipse cx="430" cy="196" rx="38" ry="8" fill="#b39a72"/>
+              <circle cx="428" cy="118" r="15" fill="#6b4634"/>
+              <path d="M412 118c2-14 30-14 32 0" fill="#3f2a20"/>
+              <rect x="414" y="134" width="28" height="40" rx="8" fill="#2f4d66"/>
+              <path d="M414 146h-16" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M442 150h18l8 16" stroke="#6b4634" stroke-width="7" stroke-linecap="round"/>
+              <path d="M420 174l-8 24" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <path d="M436 174l10 24" stroke="#3f2a20" stroke-width="7" stroke-linecap="round"/>
+              <rect x="456" y="158" width="12" height="16" rx="2" fill="#b85c38"/>
+            </g>
+          </svg>
+          <figcaption>Illustrative drawing of outdoor work and rest in heat. Not a photograph, and not a wage calculation.</figcaption>
+        </figure>
+        <div class="figure">
+          <p class="num">573 billion</p>
+          <p class="caption">Modelled potential work hours lost to heat worldwide in 2025. These are potential hours, not observed lost wages.</p>
+          <p class="src"><a href="https://2026.data.lancetcountdown.org/data-explorer/1.1.3-change-in-labour-capacity" rel="noreferrer">Source</a></p>
+        </div>
+        <details>
+          <summary>Look closer: India, 2024</summary>
+          <p class="num" style="font-size:1.45rem">244.08 billion</p>
+          <p>Modelled potential work hours lost to heat in India in 2024, across all sectors. Revised 2026 Lancet Countdown estimate. Not payroll, not observed shift losses, and not only agriculture.</p>
+          <p>This India 2024 figure is a different place and year from the worldwide 2025 figure above. They are not divided into a ratio here.</p>
+          <p class="src"><a href="https://2026.data.lancetcountdown.org/data-explorer/1.1.3-change-in-labour-capacity" rel="noreferrer">Lancet Countdown 2026 labour-capacity indicator</a></p>
+        </details>
+
+        <h3>Other living beings</h3>
+        <figure class="scene">
+          <svg viewBox="0 0 640 250" role="img" aria-label="Illustrative drawing of a coral reef with fish and branching coral, some coral pale. Not a photograph of a real reef, and not a count of dead reefs.">
+            <rect width="640" height="250" fill="#d7e6ea"/>
+            <path d="M0 70c80 20 140-10 220 8s150 28 230 6 130-24 190-8v174H0z" fill="#8fb8c4"/>
+            <path d="M0 168c70-18 140-8 210 6s150 16 230-4 130-20 200-6v86H0z" fill="#c9b48a"/>
+            <g fill="#d9846a">
+              <path d="M92 196c8-46 18-70 18-70s8 28 16 70z"/>
+              <path d="M118 196c4-34 22-52 22-52s-2 28 8 52z"/>
+              <path d="M78 196c-2-28 10-48 10-48s12 22 16 48z"/>
+            </g>
+            <g fill="#efe6d4">
+              <path d="M250 198c10-50 22-78 22-78s6 30 18 78z"/>
+              <path d="M278 198c6-36 24-58 24-58s0 30 10 58z"/>
+              <path d="M236 198c0-30 14-50 14-50s10 24 14 50z"/>
+            </g>
+            <g fill="#c45c48">
+              <path d="M430 196c8-42 20-66 20-66s6 28 16 66z"/>
+              <path d="M456 196c4-32 20-50 20-50s-2 26 8 50z"/>
+            </g>
+            <ellipse cx="168" cy="128" rx="22" ry="10" fill="#2f4d66"/>
+            <path d="M146 128l-16-8v16z" fill="#2f4d66"/>
+            <circle cx="180" cy="126" r="2" fill="#f7f3ea"/>
+            <ellipse cx="360" cy="112" rx="18" ry="8" fill="#8c4a32"/>
+            <path d="M342 112l-12-6v12z" fill="#8c4a32"/>
+            <circle cx="370" cy="110" r="1.8" fill="#f7f3ea"/>
+            <ellipse cx="520" cy="136" rx="16" ry="7" fill="#2d4a3c"/>
+            <path d="M504 136l-12-6v12z" fill="#2d4a3c"/>
+            <circle cx="528" cy="134" r="1.6" fill="#f7f3ea"/>
+          </svg>
+          <figcaption>Illustrative reef and sea life, not a documentary photo. Pale coral here stands for heat stress, not a count of dead reefs.</figcaption>
+        </figure>
+        <div class="figure">
+          <p class="num">84.4%</p>
+          <p class="caption">From January 2023 to September 2025, bleaching-level heat stress reached 84.4% of world coral-reef area. Heat-stress area is not the same as observed bleaching or death.</p>
+          <p class="src"><a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php" rel="noreferrer">Source</a></p>
+        </div>
+        <p>A 2016 study also found climate-related local population loss in 47% of 976 surveyed species. That finding is shown above with living things. It is not global extinction.</p>
+
+        <details>
+          <summary>Sources and learn more</summary>
+          <p>Chapter 2 compares households by income per person. The highest-income 10% account for 34–45% of these household emissions, and the lowest-income 50% for 13–15%. The studies use income or spending categories. Income rank and emissions rank need not match for every household.</p>
+          <p>The Summary for Policymakers describes the same shares for the 10% of households with the highest emissions per person and the 50% with the lowest. Its note uses spending per person as a stand-in. Spending and income are related study categories, not exactly the same thing, and this page does not give current income cut-offs.</p>
+          <p>A separate Summary for Policymakers grouping, the middle 40% of households by emissions per person, accounts for 40–53% of those same global household consumption emissions.</p>
+          <p><a href="https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2/" rel="noreferrer">IPCC AR6 WGIII Chapter 2</a></p>
+          <p><a href="https://www.ipcc.ch/report/ar6/wg3/chapter/summary-for-policymakers/" rel="noreferrer">IPCC AR6 WGIII Summary for Policymakers</a></p>
+          <p>The 15× figure is a 2010–2020 mortality ratio across vulnerability classes for floods, droughts and storms. It is not a climate-attributed count of named deaths.</p>
+          <p>Worldwide 2025 labour hours and India 2024 labour hours are both modelled potential hours. They are kept as separate dated figures.</p>
+          <p><a href="https://2026.data.lancetcountdown.org/data-explorer/1.1.3-change-in-labour-capacity" rel="noreferrer">Lancet Countdown 2026 labour-capacity indicator</a></p>
+          <p>From 1 January 2023 to 30 September 2025, bleaching-level heat stress affected about 84.4% of world coral-reef area. Heat-stress area is not the same as observed bleaching or death.</p>
+          <p><a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php" rel="noreferrer">NOAA Coral Reef Watch fourth-event status</a></p>
+          <p>Adaptation progress is uneven. Some limits can be eased by money, institutions, and policy. Some ecosystems have already reached hard limits. This is not a country ranking.</p>
+        </details>
+      </section>
+
+      <div class="psi-box">
+        <p class="kicker">Optional reflection</p>
+        <p>What do these differences make you wonder about?</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn ghost" href="#home">Back to home</a>
+      </div>
+    </article>
+
+
+    <section class="view plain-page" id="phone" aria-labelledby="phone-title">
+      <p class="kicker">Phone inquiry</p>
+      <h1 id="phone-title">Follow one phone question through to your own choice</h1>
+      <p>It is an inquiry through situation, reflection, comparison, conditional pathways, otherness, and your own final choice.</p>
+      <p>It does not recommend a purchase. It does not prove the Protect Four proposition. It is not a complete life-cycle assessment.</p>
+      <div class="preview-note">
+        <p>The full phone inquiry already exists in the app at <strong>/smartphone</strong>. This offline preview does not run that inquiry, collect answers, or calculate a result.</p>
+      </div>
+      <h2 style="margin-top:1.15rem">Phone lifecycle evidence</h2>
+      <p>This optional guide shows accepted generic phone evidence. It is not a required step, a new calculator, or a complete comparison. This guide does not by itself open another inquiry.</p>
+      <p>These stages show where smartphone impacts can arise. They are not additive shares of one phone’s footprint unless an accepted source explicitly provides compatible stage values.</p>
+      <div class="group" aria-label="Generic new production">
+        <p class="kicker">Shared production</p>
+        <h3>Generic new production</h3>
+        <div class="stage-grid prod">
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="raw-materials">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <path d="M18 62 38 28l18 34Z" fill="#c9d7cf" stroke="#2d4a3c" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M48 64 74 22l22 42Z" fill="#b7c9bf" stroke="#2d4a3c" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M86 64 112 34l22 30Z" fill="#c9d7cf" stroke="#2d4a3c" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M22 68h116" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="128" cy="28" r="7" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M124 28h8M128 24v8" stroke="#2d4a3c" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+            <h3>01 · Raw materials</h3>
+            <p>A new phone creates demand for processed materials. That supply can include primary and recycled feedstock.</p>
+          </article>
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="refining-processing">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <rect x="22" y="28" width="28" height="36" rx="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <rect x="66" y="22" width="28" height="42" rx="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <rect x="110" y="32" width="28" height="32" rx="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M50 46h16M94 46h16" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M30 28v-8h12v8M74 22v-8h12v8" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M36 40h8M80 36h8M118 46h12" stroke="#8c4a32" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+            <h3>02 · Refining and processing</h3>
+            <p>Raw-material extraction and processing sit inside the manufacturing boundary used by the accepted smartphone LCA evidence.</p>
+          </article>
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="components">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <rect x="18" y="24" width="52" height="40" rx="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <rect x="28" y="34" width="14" height="14" rx="1.5" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M48 36h14M48 44h14M48 52h10" stroke="#2d4a3c" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="82" y="22" width="22" height="44" rx="3" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <rect x="86" y="28" width="14" height="28" rx="1.5" fill="#dfe8e2" stroke="#2d4a3c" stroke-width="1.3" />
+            <rect x="116" y="30" width="26" height="28" rx="3" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M122 38h14M122 46h14" stroke="#2d4a3c" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+            <h3>03 · Components</h3>
+            <p>Component and parts manufacture is part of the production footprint. We do not have a supported generic component-by-component split.</p>
+          </article>
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="assembly">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <g transform="translate(69 24)">
+              <rect x="0" y="0" width="22" height="38" rx="3.5" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+              <path d="M8 33h6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <rect x="22" y="30" width="28" height="18" rx="2" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+            <rect x="110" y="28" width="26" height="16" rx="2" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+            <rect x="112" y="50" width="22" height="14" rx="2" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M50 40h16M94 38h16M94 56h16" stroke="#2d4a3c" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+            <h3>04 · Assembly</h3>
+            <p>Assembly is included in the accepted manufacturing boundary. No separate generic assembly footprint is assigned here.</p>
+          </article>
+        </div>
+      </div>
+      <div class="stage-grid">
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="distribution-transport">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <rect x="18" y="30" width="46" height="32" rx="3" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M18 42h46" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M34 30v12" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M78 50h18" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M90 44l8 6-8 6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="104" y="34" width="28" height="20" rx="2" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M132 40h10l6 8v6h-16" stroke="#2d4a3c" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="114" cy="58" r="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+            <circle cx="138" cy="58" r="4" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+          </svg>
+            <h3>05 · Distribution and transport</h3>
+            <p>Finished-device distribution is a separate accepted stage. The exact route, mode, and distance for a particular phone remain unknown unless a source establishes them.</p>
+          </article>
+      </div>
+      <div class="group later" aria-label="Possible later pathways">
+        <p class="kicker">Possible later pathways</p>
+        <div class="stage-grid">
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="use-repair">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <g transform="translate(34 24)">
+              <rect x="0" y="0" width="22" height="38" rx="3.5" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+              <path d="M8 33h6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <path d="M56 58c10 8 18 8 26 0" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <rect x="82" y="50" width="16" height="10" rx="2" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M108 28l16 16M116 24l16 16" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M112 48h24" stroke="#8c4a32" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+            <h3>06 · Use and repair</h3>
+            <p>Charging energy depends on use. Charging carbon stays unknown without an approved relevant grid factor.</p>
+          </article>
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="resale-refurbishment-second-life">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <g transform="translate(28 24)">
+              <rect x="0" y="0" width="22" height="38" rx="3.5" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+              <path d="M8 33h6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <g transform="translate(110 24)">
+              <rect x="0" y="0" width="22" height="38" rx="3.5" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+              <path d="M8 33h6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <path d="M58 36h18" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M70 30l8 6-8 6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M102 52H84" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M90 46l-8 6 8 6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="80" cy="68" r="6" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.4" />
+          </svg>
+            <h3>07 · Resale, refurbishment, and second life</h3>
+            <p>Used and refurbished phones are different second-life pathways. Earlier manufacture stays a prior-life burden in the primary direct/cut-off view; it is not an avoided-new-phone credit.</p>
+          </article>
+          <article class="stage">
+            <svg viewBox="0 0 160 88" fill="none" aria-hidden="true" data-lifecycle-illustration="end-of-life">
+            <rect x="1" y="1" width="158" height="86" rx="12" fill="#dfe8e2" />
+            <g transform="translate(28 22)">
+              <rect x="0" y="0" width="22" height="38" rx="3.5" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" stroke-dasharray="3 2" />
+              <path d="M8 33h6" stroke="#2d4a3c" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <path d="M58 44h22" stroke="#2d4a3c" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+            <rect x="88" y="30" width="48" height="32" rx="3" fill="#f7f3ea" stroke="#2d4a3c" stroke-width="1.6" />
+            <path d="M88 40h48" stroke="#2d4a3c" stroke-width="1.5" />
+            <path d="M100 50h24" stroke="#2d4a3c" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M24 70h112" stroke="#2d4a3c" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+            <h3>08 · End of life</h3>
+            <p>Global e-waste figures are context, not the fate of this phone. A phone’s actual route and handling stay unknown unless established.</p>
+          </article>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="btn ghost" href="#home">Back to home</a>
+      </div>
+    </section>
+
+    <section class="view plain-page" id="ledger" aria-labelledby="ledger-title">
+      <p class="kicker">The household ledger</p>
+      <h1 id="ledger-title">Every act of consumption is a claim on a commons the four must inhabit.</h1>
+      <p>Numbers are order-of-magnitude, from published emission factors. Not a kitchen audit — a seeing-device.</p>
+      <p>This illustrative estimate excludes goods impacts, which are unquantified; it is not a complete audited footprint.</p>
+      <div class="preview-note">
+        <p>The Household Ledger already exists in the app at <strong>/#ledger</strong>. This offline preview does not run the calculator, store household names, or show a footprint total.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn ghost" href="#home">Back to home</a>
+      </div>
+    </section>
+
+    <section class="view plain-page" id="dependencies" aria-labelledby="dep-title">
+      <p class="kicker">Follow the dependencies</p>
+      <h1 id="dep-title">Dependencies</h1>
+      <p>Can four really be protected alone? Heat, carbon, grain, water, smoke, mosquitoes, prices, and unrest do not present passports at the gate. What follows is evidence assembled to test the claim — not a theorem already closed.</p>
+      <div class="preview-note">
+        <p>This live section is on the homepage at <strong>/#proof</strong>. The current navigation label is Dependencies. This preview does not reproduce the full evidence cards.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="#home">Back to home</a></div>
+    </section>
+
+    <section class="view plain-page" id="framework" aria-labelledby="fw-title">
+      <p class="kicker">Acharya Prashant</p>
+      <h1 id="fw-title">The AP Framework: the climate is a symptom</h1>
+      <p>Acharya Prashant’s framework is a lens for self-inquiry — not a verdict on motives, and not a theorem already proved.</p>
+      <div class="preview-note">
+        <p>This live section is on the homepage at <strong>/#framework</strong>. This preview does not open the external AP Framework site.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="#home">Back to home</a></div>
+    </section>
+
+    <section class="view plain-page" id="papers" aria-labelledby="papers-title">
+      <p class="kicker">Repository-backed sources</p>
+      <h1 id="papers-title">Canonical papers held in this repository.</h1>
+      <p>These entries are the canon already stored in this repository. The set is fixed here. It is not a live index, and it is not presented as current or exhaustive.</p>
+      <div class="preview-note">
+        <p>This live section is on the homepage at <strong>/#papers</strong>. This preview does not list or open those papers.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="#home">Back to home</a></div>
+    </section>
+
+    <section class="view plain-page" id="journey" aria-labelledby="journey-title">
+      <p class="kicker">Journey</p>
+      <h1 id="journey-title">How Planetary Self-Inquiry assembled itself</h1>
+      <p>A compact visual development history. It orients readers; it does not certify products or validate environmental conclusions.</p>
+      <div class="preview-note">
+        <p>The Journey page already exists in the app at <strong>/journey</strong>. This preview does not reproduce that history.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="#home">Back to home</a></div>
+    </section>
+
+    <section class="view plain-page" id="principles" aria-labelledby="principles-title">
+      <p class="kicker">Principles</p>
+      <h1 id="principles-title">What PSI promises you</h1>
+      <p>The current site keeps a Principles page for the project’s public promises, including that your words stay yours and that inquiry is not a verdict.</p>
+      <div class="preview-note">
+        <p>The Principles page already exists in the app at <strong>/constitution</strong>. This preview does not reproduce that page.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="#home">Back to home</a></div>
+    </section>
+  </main>
+
+  <footer>
+    Offline review candidate. Climate story content is the accepted 007 article. Phone and ledger tools stay in the live app.
+  </footer>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll("nav a[data-view]");
+      function current() {
+        var hash = (location.hash || "#home").slice(1);
+        var view = "home";
+        if (hash === "story" || hash === "climate-change" || hash === "climate-injustice") view = "story";
+        else if (hash && hash !== "home" && hash !== "main") view = hash;
+        links.forEach(function (link) {
+          if (link.getAttribute("data-view") === view) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      function reveal() {
+        current();
+        var hash = (location.hash || "#home").slice(1);
+        var target = document.getElementById(hash) || document.getElementById("home");
+        if (target) target.scrollIntoView();
+      }
+      window.addEventListener("hashchange", reveal);
+      window.addEventListener("load", reveal);
+      current();
+    })();
+  </script>
+</body>
+</html>
