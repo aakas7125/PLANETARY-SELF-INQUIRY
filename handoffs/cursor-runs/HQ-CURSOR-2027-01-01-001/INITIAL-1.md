@@ -1,0 +1,7 @@
+STATE: CURSOR_WORKING
+TASK_ID: HQ-CURSOR-2027-01-01-001
+ISSUE: 296
+CYCLE: INITIAL-1
+STARTING_MAIN: e7bf7a2c95770ba1b38e08f54f67947a8abeb7b2
+BRANCH: cursor/hq-cursor-2027-01-01-001-remove-large-section-buttons
+Self-merge: NO
