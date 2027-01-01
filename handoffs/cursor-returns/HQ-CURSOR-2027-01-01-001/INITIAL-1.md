@@ -7,7 +7,7 @@
 - Starting main SHA: `e7bf7a2c95770ba1b38e08f54f67947a8abeb7b2`
 - Branch: `cursor/hq-cursor-2027-01-01-001-remove-large-section-buttons`
 - VALIDATED_IMPLEMENTATION_HEAD: `cb9897ae9b9b49652c041d9763963b256fc42f54`
-- EVIDENCE_RETURN_HEAD: recorded in the same-cycle lease after this evidence commit
+- EVIDENCE_RETURN_HEAD: d4d79c4f461fac965810fad13070e19411165159
 - Self-merge: NO
 - Executor result: VERIFIED_FOR_HQ_REVIEW
 
